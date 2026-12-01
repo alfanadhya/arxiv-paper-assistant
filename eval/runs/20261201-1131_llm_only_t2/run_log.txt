@@ -1,0 +1,17 @@
+Run 20261201-1131_llm_only_t2: test 2 (Titles, rewritten query instruction (11 titles)), 11 messages, compared with 20261121_ground_truth_title_rewritten_newprompt_v2
+0 already done, 11 to run. Records: C:\Users\COM\Documents\GitHub\arxiv-paper-assistant-new\arxiv-paper-assistant\eval\runs\20261201-1131_llm_only_t2\records.jsonl
+
+[1/11] 1606.05250    28.5s  1 paper(s); target rank by id None, by title 1, by author+year None
+[2/11] 1908.10084    14.5s  1 paper(s); target rank by id None, by title 1, by author+year None
+[3/11] 1907.11692    14.8s  1 paper(s); target rank by id None, by title 1, by author+year None
+[4/11] 2106.09685    14.8s  1 paper(s); target rank by id None, by title 1, by author+year None
+[5/11] 2210.03629    16.2s  1 paper(s); target rank by id None, by title None, by author+year None
+[6/11] 2309.15217    14.6s  1 paper(s); target rank by id None, by title 1, by author+year None
+[7/11] 2305.18290    19.2s  1 paper(s); target rank by id None, by title 1, by author+year None
+[8/11] 2405.07437    33.4s  0 paper(s); target rank by id None, by title None, by author+year None
+[9/11] 2504.20119    26.8s  0 paper(s); target rank by id None, by title None, by author+year None
+[10/11] 2506.05176    15.1s  0 paper(s); target rank by id None, by title None, by author+year None
+[11/11] 2602.20091    19.1s  1 paper(s); target rank by id None, by title 1, by author+year None
+
+Done in 217s. Records: C:\Users\COM\Documents\GitHub\arxiv-paper-assistant-new\arxiv-paper-assistant\eval\runs\20261201-1131_llm_only_t2\records.jsonl
+

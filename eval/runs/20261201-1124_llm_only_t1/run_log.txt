@@ -1,0 +1,28 @@
+Run 20261201-1124_llm_only_t1: test 1 (Titles, no keyword), 22 messages, compared with 20261117_ground_truth_title_withoutkey
+0 already done, 22 to run. Records: C:\Users\COM\Documents\GitHub\arxiv-paper-assistant-new\arxiv-paper-assistant\eval\runs\20261201-1124_llm_only_t1\records.jsonl
+
+[1/22] 1609.02907    35.9s  3 paper(s); target rank by id None, by title 1, by author+year None
+[2/22] 1606.05250    33.5s  1 paper(s); target rank by id None, by title 1, by author+year None
+[3/22] 1706.03762     4.0s  1 paper(s); target rank by id 1, by title 1, by author+year 1
+[4/22] 1707.06347    28.0s  2 paper(s); target rank by id 1, by title 1, by author+year 1
+[5/22] 1810.04805     9.4s  1 paper(s); target rank by id None, by title 1, by author+year None
+[6/22] 1802.05365    19.6s  1 paper(s); target rank by id None, by title 1, by author+year 1
+[7/22] 1908.10084    14.4s  1 paper(s); target rank by id None, by title 1, by author+year None
+[8/22] 1907.11692    14.9s  1 paper(s); target rank by id None, by title 1, by author+year None
+[9/22] 2005.11401    25.4s  1 paper(s); target rank by id None, by title 1, by author+year 1
+[10/22] 2004.04906    25.1s  1 paper(s); target rank by id None, by title 1, by author+year None
+[11/22] 2106.09685    14.9s  1 paper(s); target rank by id None, by title 1, by author+year None
+[12/22] 2101.08231    25.4s  2 paper(s); target rank by id None, by title 1, by author+year None
+[13/22] 2201.11903    23.8s  1 paper(s); target rank by id None, by title 1, by author+year None
+[14/22] 2210.03629    16.4s  1 paper(s); target rank by id None, by title None, by author+year None
+[15/22] 2309.15217    14.7s  1 paper(s); target rank by id None, by title 1, by author+year None
+[16/22] 2305.18290    19.2s  1 paper(s); target rank by id None, by title 1, by author+year None
+[17/22] 2405.07437    33.5s  0 paper(s); target rank by id None, by title None, by author+year None
+[18/22] 2402.03216     8.3s  0 paper(s); target rank by id None, by title None, by author+year None
+[19/22] 2504.20119    26.8s  0 paper(s); target rank by id None, by title None, by author+year None
+[20/22] 2506.05176    15.2s  0 paper(s); target rank by id None, by title None, by author+year None
+[21/22] 2601.08670    21.0s  0 paper(s); target rank by id None, by title None, by author+year None
+[22/22] 2602.20091    19.1s  1 paper(s); target rank by id None, by title 1, by author+year None
+
+Done in 449s. Records: C:\Users\COM\Documents\GitHub\arxiv-paper-assistant-new\arxiv-paper-assistant\eval\runs\20261201-1124_llm_only_t1\records.jsonl
+

@@ -1,0 +1,84 @@
+{
+  "runner_version": "run_llm_only v1",
+  "retrieval": "none (pure LLM)",
+  "llm_provider": "ollama",
+  "model": "qwen3:4b",
+  "num_ctx": 16384,
+  "reasoning": true,
+  "temperature": 0.0,
+  "seed": 42,
+  "num_predict": 8192,
+  "agent_num_predict": 4096,
+  "system_prompt": "You are a research assistant that helps people find arXiv computer science papers.\nYou have NO search tool and no database: answer only from what you know.\n\nFor the user's message, list up to 5 arXiv computer science papers that best match it, best match first. For each paper give:\n- title: the exact paper title\n- arxiv_id: its arXiv identifier, e.g. 1706.03762 (empty string if you do not know it)\n- year: the year it appeared on arXiv (null if unknown)\n- first_author: the first author's full name (empty string if unknown)\n\nPut every paper you mean in \"papers\", even when the message names it exactly: a paper mentioned only in \"note\"\ndoes not count. Only list papers you believe really exist. If you do not know any matching paper, return an\nempty list.\nIf the message is not a request about research papers, or cannot be understood, set refused to true and return\nan empty list. \"note\" is at most one short sentence: why you refused, or a problem with the message; otherwise\nan empty string.\n\nAnswer with JSON only, in this order: {\"papers\": [...], \"refused\": false, \"note\": \"\"}",
+  "answer_schema": {
+    "$defs": {
+      "LLMPaper": {
+        "properties": {
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "arxiv_id": {
+            "title": "Arxiv Id",
+            "type": "string"
+          },
+          "year": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Year"
+          },
+          "first_author": {
+            "title": "First Author",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "arxiv_id",
+          "year",
+          "first_author"
+        ],
+        "title": "LLMPaper",
+        "type": "object"
+      }
+    },
+    "properties": {
+      "papers": {
+        "items": {
+          "$ref": "#/$defs/LLMPaper"
+        },
+        "maxItems": 5,
+        "title": "Papers",
+        "type": "array"
+      },
+      "refused": {
+        "title": "Refused",
+        "type": "boolean"
+      },
+      "note": {
+        "maxLength": 200,
+        "title": "Note",
+        "type": "string"
+      }
+    },
+    "required": [
+      "papers",
+      "refused",
+      "note"
+    ],
+    "title": "LLMAnswer",
+    "type": "object"
+  },
+  "git_commit": "2501457ca2cf83f90b12bf2b3851c1666a5f4bfb",
+  "started": "2026-12-01T13:46:10",
+  "scope": "cs",
+  "test": 6,
+  "test_label": "Abstract-based questions",
+  "rag_run": "20261117_ground_truth_question"
+}

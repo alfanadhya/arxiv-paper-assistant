@@ -1,8 +1,8 @@
 import csv, re, sys, time
 from pathlib import Path
 
-# To let python read the app files (prompt_cleaning.py, threeofus_main.py) in the folder above
-ROOT = Path(__file__).resolve().parent.parent
+# To let python read the app files (prompt_cleaning.py, threeofus_main.py) two folders above
+ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT))
 
 from prompt_cleaning import collapse_repeats, remove_symbols, parse_message, length_problem   # light: works on the laptop too
@@ -270,7 +270,7 @@ def run_all(cases, retriever=None):
 
 if __name__ == "__main__":
     cases = load_cases(CASES_FILE)
-    # Optional: only one split, e.g.  python new_eval/retrieval.py --split dev
+    # Optional: only one split, e.g.  python eval/input_cleaning_evaluation/retrieval.py --split dev
     if "--split" in sys.argv:
         split = sys.argv[sys.argv.index("--split") + 1]
         cases = [c for c in cases if c["split"] == split]
