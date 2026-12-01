@@ -36,7 +36,7 @@ Ask follow-ups without a keyword. `search=` is for a new topic and `title=` for 
 
 ## Reading list and export
 
-Click **☐ Select** under a paper to add it to your reading list. The panel on the right (open it with **Reading list** in the top bar; the number shows how many papers it holds) lets you reorder and remove papers, and exports a zip with a BibTeX file, the PDFs and the selected text.
+Click **☐ Add to reading list** under a paper to save it. The panel on the right (open it with **Reading list** in the top bar; the number shows how many papers it holds) lets you reorder and remove papers, and exports a zip with a BibTeX file, the PDFs and the selected text.
 
 ## Settings
 

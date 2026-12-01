@@ -27,7 +27,7 @@ Commands for faster response:
   - *search= graph auto-encoders year=2016- author=Kipf; Welling*
 - **title=** *attention is all you need*
 
-Click **☐ Select** under a paper to add it to your reading list."""
+Click **☐ Add to reading list** under a paper to save it."""
 
 
 # ---------------------------------------------------------------- session state
@@ -225,10 +225,10 @@ async def resend(action: cl.Action, for_id: str) -> None:
     await action.send(for_id=for_id)
 
 
-# Select/unselect button for one paper; label shows the checkmark state.
+# "Add to reading list" button for one paper; the label shows the checkmark state.
 def select_button(arxiv_id: str, checked: bool, msg_id: str | None = None) -> cl.Action:
     return cl.Action(name="add_paper", payload={"arxiv_id": arxiv_id},
-                     label="☑ Selected" if checked else "☐ Select",
+                     label="☑ Added to reading list" if checked else "☐ Add to reading list",
                      tooltip="Click to remove from reading list" if checked else "Click to add to reading list",
                      id=_button_id("select", msg_id))
 
@@ -322,7 +322,8 @@ async def push_list_count() -> None:
 # (public/elements/Status.jsx): a live checklist while it runs, then one line ("Ready", "Ready with limits",
 # "Setup failed") with the details folded away unless something needs the user's attention.
 # data: {state: checking|ok|limited|failed, steps: [{key, label, state, detail, tech}], note, error, seq}
-STATUS_STEPS = [("index", "Paper index"), ("ranking", "Ranking model"), ("llm", "Language model")]
+STATUS_STEPS = [("embed", "Embedding models"), ("index", "Paper index"), ("ranking", "Ranking model"),
+                ("llm", "Language model")]
 
 
 def new_status() -> dict:
@@ -409,9 +410,27 @@ def home_element(msg_id: str) -> cl.CustomElement:
     return cl.CustomElement(name="Home", props={}, display="inline", id=f"home-{msg_id}")
 
 
-# Model summary message with a "Reading list" button.
-async def send_summary(summary: str) -> None:
-    msg = cl.Message(summary, metadata={"kind": "summary"})
+# Follow-up question for a crowded search= result (threeofus_main.CROWDED_MIN): chips for years and an
+# author (public/elements/Narrow.jsx). `crowded` = {"topic", "kept", "pool"}.
+def narrow_element(crowded: dict, msg_id: str) -> cl.CustomElement:
+    return cl.CustomElement(name="Narrow", props=crowded, display="inline", id=f"narrow-{msg_id}")
+
+
+# Explore (agent) answers: the chips as their own small message between the answer and its paper cards.
+async def send_narrow(crowded: dict) -> None:
+    msg = cl.Message(content="", metadata={"kind": "narrow", "narrow": crowded})
+    msg.elements = [narrow_element(crowded, msg.id)]
+    await msg.send()
+
+
+# Model summary message (Topic · Filters line, above the paper cards) with a "Reading list" button. A crowded
+# result also gets the follow-up chips here, right under "Filters: none", so they are seen before the papers;
+# `crowded` is kept in the metadata so a reopened chat can redraw them (resume).
+async def send_summary(summary: str, crowded: dict | None = None) -> None:
+    meta = {"kind": "summary", "narrow": crowded} if crowded else {"kind": "summary"}
+    msg = cl.Message(summary, metadata=meta)
+    if crowded:
+        msg.elements = [narrow_element(crowded, msg.id)]
     msg.actions = [open_list_button(msg.id)]
     await msg.send()
 
@@ -538,12 +557,24 @@ async def resume(thread: dict) -> None:
         elif meta.get("kind") == "summary":
             await resend(open_list_button(step["id"]), step["id"])
             has_list_button = True
+            if meta.get("narrow"):   # follow-up chips under the summary (same reason as diagnostics below)
+                chips = narrow_element(meta["narrow"], step["id"])
+                chips.for_id = step["id"]
+                if not isinstance(thread.get("elements"), list):
+                    thread["elements"] = []
+                thread["elements"].append(chips.to_dict())
         elif meta.get("kind") == "welcome":   # redraw the Home screen (same reason as diagnostics below)
             home = home_element(step["id"])
             home.for_id = step["id"]
             if not isinstance(thread.get("elements"), list):
                 thread["elements"] = []
             thread["elements"].append(home.to_dict())
+        elif meta.get("kind") == "narrow" and meta.get("narrow"):   # chips under an Explore answer (send_narrow)
+            chips = narrow_element(meta["narrow"], step["id"])
+            chips.for_id = step["id"]
+            if not isinstance(thread.get("elements"), list):
+                thread["elements"] = []
+            thread["elements"].append(chips.to_dict())
         elif meta.get("kind") == "status" and meta.get("status"):   # start-up status panel (same reason)
             panel = status_element(meta["status"], step["id"])
             panel.for_id = step["id"]
@@ -599,7 +630,7 @@ def reorder(order: list[str]) -> None:
 async def export_list() -> bool:
     items = reading_list()
     if not items:
-        await send_notice("Your reading list is empty: click **☐ Select** under a paper first.")
+        await send_notice("Your reading list is empty: click **☐ Add to reading list** under a paper first.")
         return False
 
     status = cl.Message(f"Preparing {len(items)} papers. arXiv allows one download every "

@@ -105,7 +105,7 @@ export default function ReadingList() {
 
       {papers.length === 0 && (
         <p className="text-sm text-muted-foreground">
-          Empty. Click "☐ Select" under a paper in the chat.
+          Empty. Click "☐ Add to reading list" under a paper in the chat.
         </p>
       )}
       {papers.length > 1 && (

@@ -30,7 +30,8 @@ from chatbot_diagnostics import (Diagnostics, format_diagnostics, llm_config,
                                  start_context_tracking, stop_context_tracking)
 from prompt_cleaning import (MODE_EXAMPLES, SEARCH_EXAMPLE, ParsedMessage, collapse_repeats,
                              length_problem, parse_message, remove_symbols)   # input checks (steps 1-4)
-from retriever_hybrid_rrf import MODELS_CACHE_DIR, Evidence, MetadataIntent, build_retriever, split_payload
+from retriever_hybrid_rrf import (MODEL_ID as DENSE_MODEL, MODELS_CACHE_DIR, SPARSE_MODEL_ID as SPARSE_MODEL,
+                                  Evidence, MetadataIntent, build_retriever, split_payload)
 
 load_dotenv()
 
@@ -156,6 +157,18 @@ def clamp_cutoff(value) -> float:
         return round(min(max(float(value), RERANK_CUTOFF_MIN), RERANK_CUTOFF_MAX), 2)
     except (TypeError, ValueError):
         return RERANK_CUTOFF
+
+
+# Crowded result (professor's feedback: "follow up the user query to be more specific"). A search= without a
+# year or author filter whose paper pool has at least CROWDED_MIN papers at or above the reranker cutoff gets a
+# follow-up question asking for years or an author (no model call). In the filter test (eval/runs/
+# 20261119_ground_truth_title_with_filter) the same filters cut the papers above the cutoff from e.g. 29 to 9
+# and lifted the target paper (22 of 22 picked with filters, 19 without). Tune with CROWDED_MIN in .env.
+# Note (2026-12-01): the reranker's 0-1 scores saturate near 1.0 for broad AND specific topics (e.g. "graph
+# neural networks" 26/26, "LoRA fine-tuning of large language models" 30/30 above the cutoff), so in practice
+# the question shows on almost every search= without a filter. Kept on purpose (team decision); a sharper
+# signal (e.g. raw reranker logits) is a separate experiment.
+CROWDED_MIN = int(os.getenv("CROWDED_MIN", "15"))
 # Ranking call budget, all derived from the window:
 #   output room = NUM_CTX - prompt estimate - margin          (margin = 10% of the prompt, 256 to 512 tokens)
 # The model may write the whole output room, so prompt + output never overflow the window. A prompt is only
@@ -438,6 +451,9 @@ class SearchResponse:
     memory_papers: list[str] = field(default_factory=list)   # agent: arXiv ids of the papers cited
     # agent: one entry per search_papers call (filters, reranked ids + scores, ids returned to the model), for eval
     agent_searches: list[dict] = field(default_factory=list)
+    # search=: set when the result is crowded (see CROWDED_MIN): {"topic", "kept", "pool"}; the GUI then asks
+    # the user for years or an author
+    crowded: dict | None = None
     criteria: list[str] = field(default_factory=list)
     why_best: str = ""
     reasoning: str = ""
@@ -1201,11 +1217,15 @@ def health_check(log: LogFn = lambda msg: None, step: StepFn | None = None) -> l
     status = []
     report = step or (lambda key, state, detail="", tech="": None)
 
-    # Embedding models + Qdrant connection (models are loaded once per server process)
-    report("index", "running", "", "")
+    # Embedding models (dense + sparse, loaded once per server process), then the Qdrant connection
+    report("embed", "running", "", "")
     t = time.time()
     loaded_before = _retriever is not None
     retriever = get_retriever(log)
+    loaded_text = "already loaded" if loaded_before else f"loaded now ({time.time() - t:.1f} s)"
+    report("embed", "done", f"{DENSE_MODEL.split('/')[-1]} + BM25",
+           f"dense {DENSE_MODEL} · sparse {SPARSE_MODEL}: {loaded_text}")
+    report("index", "running", "", "")
     try:
         info = retriever.client.get_collection(COLLECTION)            # ping, a few ms
         ping = "ok"
@@ -1218,11 +1238,9 @@ def health_check(log: LogFn = lambda msg: None, step: StepFn | None = None) -> l
     count = getattr(info, "points_count", None) or retriever.points_count
     status.append(f"Qdrant `{COLLECTION}`: {ping}, {count:,} papers ({DB_COVERAGE})" if count else
                   f"Qdrant `{COLLECTION}`: {ping}")
-    status.append("Embedding models: " + ("already loaded" if loaded_before else
-                                          f"loaded now ({time.time() - t:.1f} s)"))
+    status.append(f"Embedding models (dense `{DENSE_MODEL}`, sparse `{SPARSE_MODEL}`): {loaded_text}")
     report("index", "done", f"{count:,} papers ({DB_COVERAGE})" if count else "connected",
-           f"Qdrant {COLLECTION}: {ping} · embedding models " +
-           ("already loaded" if loaded_before else f"loaded now ({time.time() - t:.1f} s)"))
+           f"Qdrant {COLLECTION}: {ping}")
 
     # Cross-encoder reranker (loaded once per server process)
     report("ranking", "running", "", "")
@@ -1700,6 +1718,13 @@ def run_query(prompt: str, log: LogFn = lambda msg: print(msg, flush=True),
         return response
     diag.append(fit_note)
     diag.track_sent(response.papers)
+    has_filter = bool(a.year or a.year_from or a.year_to or a.authors)
+    if not has_filter and len(papers_kept) >= CROWDED_MIN:
+        response.crowded = {"topic": response.search_prompt, "kept": len(papers_kept), "pool": len(papers_ranked)}
+        diag.append(f"[narrow] Crowded: {len(papers_kept)} of {len(papers_ranked)} paper(s) at or above the cutoff "
+                    f"(>= {CROWDED_MIN}) and no year/author filter -> the user is asked for years or an author.")
+    elif not has_filter:
+        diag.append(f"[narrow] Not crowded: {len(papers_kept)} paper(s) at or above the cutoff (< {CROWDED_MIN}).")
 
     # One LLM call for the papers; status e.g. "Asking Ollama (qwen3:4b) to pick the best papers: top 5 of 17 found..."
     rank_papers(response, a.corrected_query, log, (len(paper_pool), len(survey_pool)))
@@ -2070,6 +2095,19 @@ def agent_paper(hit, abstract_chars: int | None = AGENT_ABSTRACT_CHARS) -> dict:
 
 
 # A year or a time phrase in the user's words; without one, the agent may not set a year filter.
+# Explore (agent) counterpart of the search route's crowded check (CROWDED_MIN): when NO search the model ran
+# had a year or author filter and one of them had at least CROWDED_MIN papers at or above the reranker cutoff,
+# the GUI offers year/author chips under the answer. {"topic", "kept", "pool", "mode": "explore"} or None.
+def agent_crowded(question: str, searches: list[dict]) -> dict | None:
+    if not searches or any(s["authors"] or s["year_from"] or s["year_to"] for s in searches):
+        return None
+    counts = [(sum(r["rerank_score"] >= s["cutoff"] for r in s["ranked"]), len(s["ranked"])) for s in searches]
+    kept, pool = max(counts)
+    if kept < CROWDED_MIN:
+        return None
+    return {"topic": question, "kept": kept, "pool": pool, "mode": "explore"}
+
+
 DATE_HINT_RE = re.compile(
     r"\b(?:19|20)\d{2}s?\b|\b(?:recent(?:ly)?|latest|newest|newer|older|oldest|since|until|till|before|after"
     r"|prior\s+to|this\s+year|last\s+year|nowadays|decade|years?\s+ago"
@@ -2426,6 +2464,11 @@ def run_agent(question: str, log: LogFn = lambda msg: print(msg, flush=True), hi
         diag.append("[ranking] FAILED: the model returned an empty answer.")
     if response.errors:
         return response
+    response.crowded = agent_crowded(question, response.agent_searches)
+    if response.crowded:
+        diag.append(f"[narrow] Crowded: no search had a year/author filter and one had {response.crowded['kept']} "
+                    f"of {response.crowded['pool']} paper(s) at or above the cutoff (>= {CROWDED_MIN}) -> the "
+                    "user is offered year/author chips under the answer.")
 
     # Citations: ids a tool returned -> [1], [2] ... (cards below the answer, a new result numbered from 1);
     # other ids are flagged. A turn that ran NO search is about the papers on screen ("compare 2 and 3"): those
@@ -3090,8 +3133,21 @@ autocomplete="new-password"></label>
                 + ("".join(parts) or '<p class="sub">No messages.</p>'))
         return _admin_page(chat["title"], body)
 
+    # Custom elements (public/elements/*.jsx): Chainlit fetches their source with a plain GET and serves it
+    # without Cache-Control, so browsers may reuse an old copy after a change (even after Ctrl+F5). Served here
+    # with "no-cache": the browser revalidates every time (a 304 when unchanged).
+    from fastapi import HTTPException
+    from fastapi.responses import FileResponse
+    _ELEMENTS_DIR = (Path(__file__).parent / "public" / "elements").resolve()
+
+    async def gui_element_source(name: str):
+        path = (_ELEMENTS_DIR / f"{name}.jsx").resolve()
+        if path.parent != _ELEMENTS_DIR or not path.is_file():
+            raise HTTPException(status_code=404)
+        return FileResponse(path, media_type="text/javascript", headers={"Cache-Control": "no-cache"})
+
     _OWN_ROUTES = ("/signup", "/signup-enabled", "/prefs/newest-first", "/admin", "/admin/check",
-                   "/admin/user/{name}", "/admin/chat/{thread_id}")
+                   "/admin/user/{name}", "/admin/chat/{thread_id}", "/public/elements/{name}.jsx")
     _server.router.routes[:] = [r for r in _server.router.routes if getattr(r, "path", None) not in _OWN_ROUTES]
     _server.add_api_route("/signup", gui_signup_form, methods=["GET"], response_class=HTMLResponse)
     _server.add_api_route("/signup", gui_signup, methods=["POST"])
@@ -3102,6 +3158,7 @@ autocomplete="new-password"></label>
     _server.add_api_route("/admin/check", gui_admin_check, methods=["GET"])
     _server.add_api_route("/admin/user/{name}", gui_admin_user, methods=["GET"], response_class=HTMLResponse)
     _server.add_api_route("/admin/chat/{thread_id}", gui_admin_chat, methods=["GET"], response_class=HTMLResponse)
+    _server.add_api_route("/public/elements/{name}.jsx", gui_element_source, methods=["GET"])
     # stable sort: our routes go in front of Chainlit's catch-all UI route
     _server.router.routes.sort(key=lambda r: getattr(r, "path", None) not in _OWN_ROUTES)
 
@@ -3282,6 +3339,10 @@ autocomplete="new-password"></label>
         if not prompt:
             return
         await ensure_live_thread(message)   # chat deleted while open -> continue in a new chat (left pane entry)
+        # A tab left open across a server restart reconnects without on_chat_start/on_chat_resume, so its session
+        # is empty (send_paper then failed on papers_by_id = None): set up the missing keys first.
+        if cl.user_session.get("papers_by_id") is None or cl.user_session.get("buttons") is None:
+            gui.ensure_session()
         if not gui.is_pinned():          # unpinned panel auto-hides on a new question
             await gui.close_sidebar()
         status = cl.Message("Thinking...")
@@ -3341,6 +3402,8 @@ autocomplete="new-password"></label>
                 await gui.send_notice("**Can't answer:**\n" + "\n".join(f"- {e}" for e in r.errors))
             else:
                 await gui.send_notice(r.answer + "".join(f"\n\n⚠️ {w}" for w in r.warnings))
+                if r.crowded and gui.picked_hits(r):   # year/author chips between the answer and its paper cards
+                    await gui.send_narrow(r.crowded)
                 for label, hit in gui.picked_hits(r):
                     await gui.send_paper(gui.to_paper(hit, label), selection.is_checked(hit.point_id))
                 if r.papers:   # a new result (numbered from 1) replaces the latest one; an answer only about
@@ -3348,14 +3411,14 @@ autocomplete="new-password"></label>
         elif r.errors:
             await gui.send_notice("**Can't complete this query:**\n" + "\n".join(f"- {e}" for e in r.errors))
         else:
-            await gui.send_summary(gui.summary_md(r, describe_filters(r.analysis)))
+            # a crowded result gets the year/author chips in the summary, above the papers
+            await gui.send_summary(gui.summary_md(r, describe_filters(r.analysis)), r.crowded)
             best = r.best[1] if r.best else None
             for label, hit in gui.picked_hits(r):
                 paper = gui.to_paper(hit, label, r.why_best if hit is best else "")
                 if hit is best:   # tag on the card: "Best match" (search) or "Title match" (title lookup)
                     paper["best_kind"] = getattr(r, "mode", "search")
-                await gui.send_paper(paper, selection.is_checked(hit.point_id))
-        # the live panel under the question goes away; the finished one sits under the answer (open if the
+                await gui.send_paper(paper, selection.is_checked(hit.point_id))        # the live panel under the question goes away; the finished one sits under the answer (open if the
         # live one was open) and is the one saved with the chat
         await gui.remove_live_diagnostics(live_panel)
         await gui.send_diagnostics_panel(r.diagnostics.to_dict(), replaces=live_panel.id)
@@ -3425,7 +3488,7 @@ autocomplete="new-password"></label>
         items = gui.reading_list()
         print(f"[export] requested: {len(items)} paper(s) in the reading list", flush=True)
         if not items:
-            await gui.send_notice("Your reading list is empty: click **☐ Select** under a paper first.")
+            await gui.send_notice("Your reading list is empty: click **☐ Add to reading list** under a paper first.")
             return
         # The reading list is what the user selected: make sure those chunks are checked before writing
         selection = gui_selection()

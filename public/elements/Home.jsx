@@ -1,16 +1,19 @@
 // Home screen shown in the greeting message of a new chat (app.send_welcome) and redrawn on resume.
 // Layout follows the AI-assistant home from 21st.dev, restyled to the light "Base" design (public/theme.css):
-// logo, goal, three mode cards with example messages, then two short tips.
-// Clicking an example puts it in Chainlit's message box (it is not sent: the user can edit it first).
+// logo, goal, three mode cards (what each gives, in one short line) with example messages.
+// Opening the Search or Title card also puts its key (search= / title=) at the start of Chainlit's message box;
+// opening Explore takes such a key away. Clicking an example puts it in the box. Nothing is sent: the user can
+// edit it first. Filters (year=, author=) are added with the "/" button of the message box (public/custom.js, 14).
 import { useState } from "react";
-import { MessageSquare, Search, FileText, BookOpen, SlidersHorizontal, ArrowUpRight } from "lucide-react";
+import { MessageSquare, Search, FileText, ArrowUpRight } from "lucide-react";
 
 const MODES = [
   {
     id: "research",
-    label: "Research",
+    key: "",
+    label: "Explore",
     icon: MessageSquare,
-    desc: "Ask in your own words, or about the papers shown (“compare 1 and 2”).",
+    desc: "Ask in your own words, get a written answer.",
     examples: [
       "How are GNNs used for drug discovery?",
       "What has Iryna Gurevych published on fact checking?",
@@ -19,9 +22,10 @@ const MODES = [
   },
   {
     id: "search",
+    key: "search= ",
     label: "Search",
     icon: Search,
-    desc: "A plain ranked list of papers and surveys on a topic.",
+    desc: "Get a ranked list of papers and surveys on a topic.",
     examples: [
       "search= RAG evaluation year=2020-",
       "search= generative AI for construction industry year=2020-",
@@ -30,9 +34,10 @@ const MODES = [
   },
   {
     id: "title",
+    key: "title= ",
     label: "Title",
     icon: FileText,
-    desc: "Find one paper by its exact title.",
+    desc: "Find one paper by its title.",
     examples: [
       "title= Attention is all you need",
       "title= Deep residual learning for image recognition",
@@ -40,15 +45,25 @@ const MODES = [
   },
 ];
 
-// Put text in Chainlit's message box (a React-controlled textarea) and focus it.
-function fillComposer(text) {
+// Put text in Chainlit's message box (a React-controlled textarea), focus it and place the cursor
+// (at the end unless `caret` is given).
+function fillComposer(text, caret = text.length) {
   const box = document.getElementById("chat-input");
   if (!box) return;
   const setter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, "value").set;
   setter.call(box, text);
   box.dispatchEvent(new Event("input", { bubbles: true }));
   box.focus();
-  box.setSelectionRange(text.length, text.length);
+  box.setSelectionRange(caret, caret);
+}
+
+// Start what is typed with the mode's key ("search= ", "title= " or none for Explore), replacing a key that is
+// already there; the rest of the text is kept and the cursor goes to the end.
+function setModeKey(key) {
+  const box = document.getElementById("chat-input");
+  if (!box) return;
+  const rest = box.value.replace(/^\s*(search|title)\s*=\s*/i, "");
+  fillComposer(key + rest);
 }
 
 function Logo() {
@@ -87,7 +102,7 @@ function Logo() {
 }
 
 export default function Home() {
-  const [open, setOpen] = useState(null);
+  const [open, setOpen] = useState("research");   // Explore (id "research") is open at the start
   const active = MODES.find((m) => m.id === open);
 
   return (
@@ -107,7 +122,8 @@ export default function Home() {
           const isOpen = open === m.id;
           return (
             <button key={m.id} type="button" className={"home-mode" + (isOpen ? " is-open" : "")}
-                    aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : m.id)}>
+                    aria-expanded={isOpen}
+                    onClick={() => { setOpen(isOpen ? null : m.id); if (!isOpen) setModeKey(m.key); }}>
               <Icon className="home-mode-icon" />
               <span className="home-mode-label">{m.label}</span>
               <span className="home-mode-desc">{m.desc}</span>
@@ -115,6 +131,7 @@ export default function Home() {
           );
         })}
       </div>
+      <p className="home-note">Filters are strict only with <code>search=</code>.</p>
 
       {active && (
         <div className="home-examples">
@@ -132,22 +149,6 @@ export default function Home() {
         </div>
       )}
 
-      <div className="home-tips">
-        <div className="home-tip">
-          <SlidersHorizontal className="home-tip-icon" />
-          <span>
-            Filters for <code>search=</code> and <code>title=</code>: <code>year=2021</code>,{" "}
-            <code>year=2019-2022</code>, <code>author=Kipf; Welling</code>
-          </span>
-        </div>
-        <div className="home-tip">
-          <BookOpen className="home-tip-icon" />
-          <span>
-            Click <b>☐ Select</b> under a paper to save it. Open <b>Reading list</b> in the top bar to
-            reorder and export (BibTeX, PDFs).
-          </span>
-        </div>
-      </div>
     </div>
   );
 }

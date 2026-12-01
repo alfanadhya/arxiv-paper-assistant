@@ -958,3 +958,167 @@ try { localStorage.setItem("vite-ui-theme", "light"); } catch (e) { /* storage b
   new MutationObserver(() => { if (state && state.show && !document.getElementById("history-banner")) render(); })
     .observe(document.documentElement, { childList: true, subtree: true });
 })();
+
+// 14. Filter menu: a "Filter" button (sliders icon) at the bottom left of the message box, and typing "/" in an
+//     empty box (shortcut),
+//     open a small menu with the two metadata filters, year= and author=. Choosing one adds the key to what is
+//     typed. Filters only filter the database with search= or title= (threeofus_main.search), so a message
+//     without either key gets "search= " in front, and the menu says so. Each filter is added once (a second
+//     year= is rejected by prompt_cleaning.parse_message, an empty second author= too): choosing one that is
+//     already typed moves the cursor to the end of its value instead, and the menu marks it "added". Arrow keys, Enter and Esc work while it
+//     is open. Replaces the filter chips that were on the Home screen. Styles: public/theme.css ("filter menu").
+(function () {
+  const BTN_ID = "filter-menu-button";
+  const MENU_ID = "filter-menu";
+  const ITEMS = [
+    { key: "year=", label: "Year", hint: "year=2020 · year=2019-2022 · year=2020- · year=-2018" },
+    { key: "author=", label: "Author", hint: "author=Kipf · author=Kipf; Welling" },
+  ];
+  let active = 0;
+
+  const box = () => document.getElementById("chat-input");
+
+  function setText(text, caret = text.length) {
+    const el = box();
+    if (!el) return;
+    const setter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, "value").set;
+    setter.call(el, text);
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.focus();
+    el.setSelectionRange(caret, caret);
+  }
+
+  // where a key (year= / author=) is typed: {start, valueEnd} or null; the value runs to the next key or the end
+  function findKey(text, key) {
+    const re = new RegExp("(^|\\s)" + key.replace("=", "") + "\\s*=", "i");
+    const m = re.exec(text);
+    if (!m) return null;
+    const after = m.index + m[0].length;
+    const next = /\s(search|title|year|author)\s*=/i.exec(text.slice(after));
+    let valueEnd = next ? after + next.index : text.length;
+    while (valueEnd > after && /\s/.test(text[valueEnd - 1])) valueEnd--;
+    return { start: m.index, valueEnd };
+  }
+
+  function choose(item) {
+    const el = box();
+    close();
+    if (!el) return;
+    let text = el.value.replace(/^\s*\/\s*/, "").trimEnd();   // the "/" that opened the menu is not kept
+    const found = findKey(text, item.key);
+    if (found) {   // already typed: no second copy, just go to its value
+      setText(text, found.valueEnd);
+      return;
+    }
+    if (!/^\s*(search|title)\s*=/i.test(text)) text = "search= " + text;
+    setText(text.trimEnd() + " " + item.key);
+  }
+
+  function close() {
+    const menu = document.getElementById(MENU_ID);
+    if (menu) menu.remove();
+    const btn = document.getElementById(BTN_ID);
+    if (btn) btn.setAttribute("aria-expanded", "false");
+  }
+
+  function highlight(menu) {
+    [...menu.querySelectorAll("[role=option]")].forEach((el, i) => {
+      el.classList.toggle("is-active", i === active);
+      el.setAttribute("aria-selected", i === active ? "true" : "false");
+    });
+  }
+
+  function open() {
+    const composer = document.getElementById("message-composer");
+    if (!composer || document.getElementById(MENU_ID)) return;
+    active = 0;
+    const el = box();
+    const keyed = el && /^\s*\/?\s*(search|title)\s*=/i.test(el.value);
+    const added = ITEMS.map((it) => !!(el && findKey(el.value, it.key)));
+    const menu = document.createElement("div");
+    menu.id = MENU_ID;
+    menu.setAttribute("role", "listbox");
+    menu.innerHTML =
+      '<div class="filter-menu-head">Add a filter</div>' +
+      ITEMS.map((it, i) =>
+        `<button type="button" role="option" data-i="${i}"><span class="filter-menu-key">${it.key}</span>` +
+        `<span class="filter-menu-label">${it.label}` +
+        (added[i] ? ' <span class="filter-menu-added">added</span>' : "") +
+        `</span><span class="filter-menu-hint">${added[i] && it.key === "author=" ? "more names: author=Kipf; Welling"
+                                                                                   : it.hint}</span></button>`
+      ).join("") +
+      (keyed ? "" : '<div class="filter-menu-note">Filters work with search= or title=, so search= is added.</div>');
+    menu.addEventListener("mousedown", (e) => e.preventDefault());   // keep the focus in the message box
+    menu.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-i]");
+      if (b) choose(ITEMS[+b.dataset.i]);
+    });
+    composer.style.position = composer.style.position || "relative";
+    composer.appendChild(menu);
+    highlight(menu);
+    const btn = document.getElementById(BTN_ID);
+    if (btn) btn.setAttribute("aria-expanded", "true");
+  }
+
+  function render() {
+    if (document.getElementById(BTN_ID)) return;
+    const gear = document.getElementById("chat-settings-open-modal");
+    const composer = document.getElementById("message-composer");
+    // left group of the bottom row (attach / settings buttons); the gear is hidden but stays there
+    const group = (gear && gear.parentElement) ||
+      (composer && composer.lastElementChild && composer.lastElementChild.firstElementChild);
+    if (!group) return;
+    const btn = document.createElement("button");
+    btn.id = BTN_ID;
+    btn.type = "button";
+    // lucide "sliders-horizontal" icon, as used elsewhere in the app
+    btn.innerHTML =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" ' +
+      'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/>' +
+      '<line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/>' +
+      '<line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/>' +
+      '</svg><span>Filter</span>';
+    btn.title = "Add a filter: year or author (shortcut: type / in an empty box)";
+    btn.setAttribute("aria-label", "Add a filter");
+    btn.setAttribute("aria-haspopup", "listbox");
+    btn.setAttribute("aria-expanded", "false");
+    btn.addEventListener("mousedown", (e) => e.preventDefault());
+    btn.addEventListener("click", () => (document.getElementById(MENU_ID) ? close() : open()));
+    group.appendChild(btn);
+  }
+
+  // typing "/" into an empty box opens the menu
+  document.addEventListener("input", (e) => {
+    if (!e.target || e.target.id !== "chat-input") return;
+    if (e.target.value === "/") open();
+    else if (document.getElementById(MENU_ID) && !e.target.value.startsWith("/") && e.target.value !== "") {
+      // typing on after "/": the menu stays only while the text is still the "/" that opened it
+      if (e.target.value.trim() !== "") close();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    const menu = document.getElementById(MENU_ID);
+    if (!menu) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      active = (active + (e.key === "ArrowDown" ? 1 : ITEMS.length - 1)) % ITEMS.length;
+      highlight(menu);
+    } else if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+      choose(ITEMS[active]);
+    } else if (e.key === "Escape") {
+      close();
+    } else {
+      return;
+    }
+    e.preventDefault();
+    e.stopPropagation();
+  }, true);
+
+  document.addEventListener("mousedown", (e) => {
+    if (!e.target.closest(`#${MENU_ID}, #${BTN_ID}`)) close();
+  });
+
+  new MutationObserver(render).observe(document.documentElement, { childList: true, subtree: true });
+  render();
+})();

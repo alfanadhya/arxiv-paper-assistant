@@ -118,6 +118,8 @@ body { font-family: var(--f-body); -webkit-font-smoothing: antialiased; backgrou
 .home-mode-icon { width: 20px; height: 20px; }
 .home-mode-label { font-family: var(--f-head); font-size: 16px; font-weight: 600; }
 .home-mode-desc { font-size: 14px; line-height: 1.43; color: var(--c-slate); }
+.home-note { width: 100%; margin: 8px 0 0; text-align: left; font-size: 13px; color: var(--c-slate); }
+.home-note code { font-size: 12px; }
 
 .home-examples {
   width: 100%;
@@ -170,6 +172,7 @@ body { font-family: var(--f-body); -webkit-font-smoothing: antialiased; backgrou
             color: var(--c-slate); }
 .home-tip b { color: var(--c-carbon); font-weight: 500; }
 .home-tip-icon { width: 16px; height: 16px; margin-top: 2px; color: var(--c-carbon); flex: none; }
+
 .home code, .home-tip code {
   font-family: var(--font-mono);
   font-size: 13px;
@@ -184,6 +187,48 @@ body { font-family: var(--f-body); -webkit-font-smoothing: antialiased; backgrou
   .home-lead { font-size: 15px; }
   .home-modes { grid-template-columns: 1fr; }
 }
+
+/* ------------------------------------------------------------------ Narrow (public/elements/Narrow.jsx) */
+/* Follow-up chips for a crowded search= result, in the summary message right under "Filters: none" (above the
+   papers): a compact blue-tinted strip (blue = the accent colour, used for actions) with a blue left edge, so it
+   reads as "your move" without pushing the papers far down. No shadow. */
+.narrow {
+  --narrow-tint: #f2f2ff;   /* --c-blue at ~5% on white */
+  width: 100%;
+  margin-top: 4px;
+  padding: 12px 14px;
+  border: 1px solid #c7c7ff;
+  border-left: 4px solid var(--c-blue);
+  border-radius: 8px;
+  background: var(--narrow-tint);
+  color: var(--c-carbon);
+  animation: home-in 0.18s ease-out;
+}
+.narrow-head-icon { width: 16px; height: 16px; flex: none; margin-top: 2px; color: var(--c-blue); }
+.narrow-q { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 10px; font-size: 14px;
+            line-height: 1.5; color: var(--c-carbon); }
+.narrow-q b { font-weight: 600; }
+.narrow-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.narrow-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--c-blue);
+  background: var(--c-white);
+  border: 1px solid #c7c7ff;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.narrow-chip:hover { border-color: var(--c-blue); }
+.narrow-chip:focus-visible { outline: 2px solid var(--c-blue); outline-offset: 2px; }
+.narrow-chip.is-picked { background: var(--c-blue); border-color: var(--c-blue); color: var(--c-white); }
+.narrow-icon { width: 14px; height: 14px; flex: none; }
+.narrow-hint { display: flex; align-items: center; gap: 6px; margin: 12px 0 0; font-size: 13px;
+               color: var(--c-slate); }
 
 /* ------------------------------------------------------------------ left chat list */
 /* Hide Chainlit's rail on the pane's right edge: the resize handle from public/custom.js section 8 sits there */
@@ -396,3 +441,32 @@ html[data-auth-page] img.logo { display: none !important; }
           height: 60px !important; min-height: 60px; flex-shrink: 0; box-sizing: border-box; }
 [data-sidebar="sidebar"] > [data-sidebar="header"] { border-bottom: 1px solid var(--c-line);
                                                      height: 60px; box-sizing: border-box; justify-content: center; }
+
+/* Filter menu: "Filter" button at the bottom left of the message box and its menu (public/custom.js, 14) */
+#filter-menu-button {
+  display: inline-flex; align-items: center; gap: 6px; height: 32px; margin-left: 2px; padding: 0 12px;
+  font-family: var(--f-body); font-size: 14px; font-weight: 500; color: var(--c-carbon);
+  background: var(--c-white); border: 1px solid var(--c-line); border-radius: 999px; cursor: pointer;
+}
+#filter-menu-button svg { color: var(--c-slate); }
+#filter-menu-button:hover, #filter-menu-button[aria-expanded="true"] { background: var(--c-ash); border-color: var(--c-mist); }
+#filter-menu-button:focus-visible { outline: 2px solid var(--c-blue); outline-offset: 2px; }
+#filter-menu {
+  position: absolute; left: 12px; bottom: calc(100% + 8px); z-index: 50;
+  width: min(420px, calc(100vw - 32px));
+  padding: 6px; background: var(--c-white); border: 1px solid var(--c-line); border-radius: 8px;
+}
+.filter-menu-head { padding: 6px 10px 4px; font-family: var(--f-label); font-size: 12px; color: var(--c-slate);
+                    text-transform: uppercase; letter-spacing: 0.04em; }
+#filter-menu [role=option] {
+  display: grid; grid-template-columns: auto 1fr; column-gap: 10px; row-gap: 2px; width: 100%;
+  padding: 8px 10px; text-align: left; background: transparent; border: 0; border-radius: 6px; cursor: pointer;
+}
+#filter-menu [role=option].is-active, #filter-menu [role=option]:hover { background: var(--c-ash); }
+.filter-menu-key { grid-row: span 2; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px;
+                   color: var(--c-carbon); padding-top: 1px; }
+.filter-menu-label { font-size: 14px; font-weight: 500; color: var(--c-carbon); }
+.filter-menu-hint { font-size: 12px; color: var(--c-slate); overflow-wrap: anywhere; }
+.filter-menu-note { padding: 6px 10px 4px; font-size: 12px; color: var(--c-slate); border-top: 1px solid var(--c-line);
+                    margin-top: 4px; }
+.filter-menu-added { margin-left: 6px; font-size: 12px; font-weight: 400; color: var(--c-green); }
