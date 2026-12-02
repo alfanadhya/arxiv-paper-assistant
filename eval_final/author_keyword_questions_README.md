@@ -42,6 +42,17 @@ Every question has all of these keys.
 | `expected_papers` | list of objects | One object per ID in `expected_ids`: `arxiv_id` (string), `title` (string), `year` (int), `primary_category` (string), `is_best` (bool) |
 | `comment` | string or `null` | Notes for people reading the file. Never use it for matching. |
 
+## Running the test
+
+[`eval/run_author_keyword.py`](../eval/run_author_keyword.py) sends the questions to the app's agent route and scores the results. Run it from the project folder, with Qdrant and Ollama up:
+
+```bash
+python -X utf8 eval/run_author_keyword.py                # all 12 questions
+python -X utf8 eval/run_author_keyword.py q3a q2b q6a    # chosen questions only
+```
+
+Each run writes a new folder, `eval/runs/<YYYYMMDD-HHMM>_author_keyword_agent/`. `python -X utf8 eval/analyze_author_keyword.py eval/runs/<run_id>` prints the result tables for a run. [author_keyword_agent_protocol.md](author_keyword_agent_protocol.md) explains the checks to do before a run, the fields of each record, how to report results, and the known limits.
+
 ## Scoring
 
 Only `expected_ids` and `best_ids` are needed:

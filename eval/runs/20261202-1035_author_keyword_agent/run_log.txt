@@ -1,0 +1,29 @@
+Loading the embedding models and connecting to Qdrant (http://localhost:6333, 'sebun_bge768_hybrid_full')...
+Loading the reranker BAAI/bge-reranker-base on cuda...
+
+=== q2b 85.42s  mode=agent  query: show me Ashish Vaswani's work on replacing convolutions with self-attention for image recognition
+  search: query='self-attention image recognition' authors=['Ashish Vaswani'] years=None-None qdrant=30 sent=5
+  shown: ['1906.05909', '2101.11605', '1802.05751']
+  expected shown 2/4: ['1906.05909', '2101.11605']; best shown 1/2; other shown: ['1802.05751']
+    1904.09925: {'qdrant': 2, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': None}
+    1906.05909: {'qdrant': 1, 'reranked': 3, 'sent_to_llm': 3, 'llm_selected': 1}
+    2101.11605: {'qdrant': 4, 'reranked': 4, 'sent_to_llm': 4, 'llm_selected': 2}
+    2103.12731: {'qdrant': 5, 'reranked': 6, 'sent_to_llm': None, 'llm_selected': None}
+
+=== q3a 14.24s  mode=agent  query: find me a paper by kingma about the ELBO
+  search: query='ELBO' authors=['Kingma'] years=None-None qdrant=30 sent=1
+  shown: ['2303.00848']
+  expected shown 1/3: ['2303.00848']; best shown 1/1; other shown: []
+    2303.00848: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+    1312.6114: {'qdrant': 30, 'reranked': 10, 'sent_to_llm': None, 'llm_selected': None}
+    2107.00630: {'qdrant': 20, 'reranked': 11, 'sent_to_llm': None, 'llm_selected': None}
+
+=== q6a 35.82s  mode=agent  query: hinton papers using capsule networks to detect adversarial images
+  search: query='capsule networks adversarial images' authors=['Hinton'] years=None-None qdrant=30 sent=3
+  shown: ['1811.06969', '1907.02957', '2002.07405']
+  expected shown 3/3: ['1811.06969', '1907.02957', '2002.07405']; best shown 2/2; other shown: []
+    1811.06969: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+    1907.02957: {'qdrant': 2, 'reranked': 2, 'sent_to_llm': 2, 'llm_selected': 2}
+    2002.07405: {'qdrant': 3, 'reranked': 3, 'sent_to_llm': 3, 'llm_selected': 3}
+
+Records: C:\Users\COM\Desktop\rag course proj\eval\runs\20261202-1035_author_keyword_agent\records.jsonl
