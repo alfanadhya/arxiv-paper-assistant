@@ -1,0 +1,458 @@
+{
+  "dataset": "arxiv-author-keyword-retrieval",
+  "version": "1.1",
+  "created": "2026-12-02",
+  "comments": [
+    "All matchable values are plain strings or lists of strings; free text lives only in 'comments' (top level) and 'comment' (per question).",
+    "expected_ids = every paper by the author in Qdrant collection sebun_bge768_hybrid_full whose title/abstract fits the query, checked by hand.",
+    "best_ids = subset of expected_ids that answers the query most directly; equals expected_ids when there is one answer.",
+    "year = year of arXiv v1 submission."
+  ],
+  "questions": [
+    {
+      "id": "q1a",
+      "parent_question": "q1",
+      "query": "find me the mikolov paper where word vectors use subword info, like character n-grams",
+      "author": "Tomas Mikolov",
+      "author_variants": [
+        "Tomas Mikolov",
+        "Tomáš Mikolov"
+      ],
+      "keywords": [
+        "subword",
+        "character n-grams"
+      ],
+      "expected_ids": [
+        "1607.04606"
+      ],
+      "best_ids": [
+        "1607.04606"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1607.04606",
+          "title": "Enriching Word Vectors with Subword Information",
+          "year": 2016,
+          "primary_category": "cs.CL",
+          "is_best": true
+        }
+      ],
+      "comment": null
+    },
+    {
+      "id": "q1b",
+      "parent_question": "q1",
+      "query": "any papers by tomas mikolov on mapping word embeddings from one language to another for translation?",
+      "author": "Tomas Mikolov",
+      "author_variants": [
+        "Tomas Mikolov",
+        "Tomáš Mikolov"
+      ],
+      "keywords": [
+        "bilingual",
+        "word embedding mapping",
+        "translation"
+      ],
+      "expected_ids": [
+        "1309.4168",
+        "1804.07745"
+      ],
+      "best_ids": [
+        "1309.4168",
+        "1804.07745"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1309.4168",
+          "title": "Exploiting Similarities among Languages for Machine Translation",
+          "year": 2013,
+          "primary_category": "cs.CL",
+          "is_best": true
+        },
+        {
+          "arxiv_id": "1804.07745",
+          "title": "Loss in Translation: Learning Bilingual Word Mapping with a Retrieval Criterion",
+          "year": 2018,
+          "primary_category": "cs.CL",
+          "is_best": true
+        }
+      ],
+      "comment": "1804.07745 is listed in the database as 'Loss in Translation...' (its old v1 title was 'Improving Supervised Bilingual Mapping of Word Embeddings')."
+    },
+    {
+      "id": "q2a",
+      "parent_question": "q2",
+      "query": "vaswani paper about relative position representations in self-attention",
+      "author": "Ashish Vaswani",
+      "author_variants": [
+        "Ashish Vaswani"
+      ],
+      "keywords": [
+        "relative position",
+        "self-attention"
+      ],
+      "expected_ids": [
+        "1803.02155",
+        "1809.04281"
+      ],
+      "best_ids": [
+        "1803.02155"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1803.02155",
+          "title": "Self-Attention with Relative Position Representations",
+          "year": 2018,
+          "primary_category": "cs.CL",
+          "is_best": true
+        },
+        {
+          "arxiv_id": "1809.04281",
+          "title": "Music Transformer",
+          "year": 2018,
+          "primary_category": "cs.LG",
+          "is_best": false
+        }
+      ],
+      "comment": "1803.02155 is the main answer; Music Transformer (1809.04281) contributes a memory-efficient relative attention."
+    },
+    {
+      "id": "q2b",
+      "parent_question": "q2",
+      "query": "show me Ashish Vaswani's work on replacing convolutions with self-attention for image recognition",
+      "author": "Ashish Vaswani",
+      "author_variants": [
+        "Ashish Vaswani"
+      ],
+      "keywords": [
+        "self-attention",
+        "vision",
+        "image recognition"
+      ],
+      "expected_ids": [
+        "1904.09925",
+        "1906.05909",
+        "2101.11605",
+        "2103.12731"
+      ],
+      "best_ids": [
+        "1906.05909",
+        "2103.12731"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1904.09925",
+          "title": "Attention Augmented Convolutional Networks",
+          "year": 2019,
+          "primary_category": "cs.CV",
+          "is_best": false
+        },
+        {
+          "arxiv_id": "1906.05909",
+          "title": "Stand-Alone Self-Attention in Vision Models",
+          "year": 2019,
+          "primary_category": "cs.CV",
+          "is_best": true
+        },
+        {
+          "arxiv_id": "2101.11605",
+          "title": "Bottleneck Transformers for Visual Recognition",
+          "year": 2021,
+          "primary_category": "cs.CV",
+          "is_best": false
+        },
+        {
+          "arxiv_id": "2103.12731",
+          "title": "Scaling Local Self-Attention for Parameter Efficient Visual Backbones",
+          "year": 2021,
+          "primary_category": "cs.CV",
+          "is_best": true
+        }
+      ],
+      "comment": "Best = papers whose model is built entirely from self-attention; 1904.09925 and 2101.11605 only add self-attention to a CNN or replace part of it."
+    },
+    {
+      "id": "q3a",
+      "parent_question": "q3",
+      "query": "find me a paper by kingma about the ELBO",
+      "author": "Diederik P. Kingma",
+      "author_variants": [
+        "Diederik P. Kingma",
+        "Diederik P Kingma",
+        "Diederik Kingma",
+        "Durk Kingma"
+      ],
+      "keywords": [
+        "ELBO",
+        "evidence lower bound"
+      ],
+      "expected_ids": [
+        "2303.00848",
+        "1312.6114",
+        "2107.00630"
+      ],
+      "best_ids": [
+        "2303.00848"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "2303.00848",
+          "title": "Understanding Diffusion Objectives as the ELBO with Simple Data Augmentation",
+          "year": 2023,
+          "primary_category": "cs.LG",
+          "is_best": true
+        },
+        {
+          "arxiv_id": "1312.6114",
+          "title": "Auto-Encoding Variational Bayes",
+          "year": 2013,
+          "primary_category": "stat.ML",
+          "is_best": false
+        },
+        {
+          "arxiv_id": "2107.00630",
+          "title": "Variational Diffusion Models",
+          "year": 2021,
+          "primary_category": "cs.LG",
+          "is_best": false
+        }
+      ],
+      "comment": "2303.00848 has ELBO in the title; 1312.6114 and 2107.00630 are built around the variational lower bound."
+    },
+    {
+      "id": "q3b",
+      "parent_question": "q3",
+      "query": "kingma semi supervised learning with deep generative models / VAEs",
+      "author": "Diederik P. Kingma",
+      "author_variants": [
+        "Diederik P. Kingma",
+        "Diederik P Kingma",
+        "Diederik Kingma",
+        "Durk Kingma"
+      ],
+      "keywords": [
+        "semi-supervised",
+        "deep generative models",
+        "VAE"
+      ],
+      "expected_ids": [
+        "1406.5298"
+      ],
+      "best_ids": [
+        "1406.5298"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1406.5298",
+          "title": "Semi-Supervised Learning with Deep Generative Models",
+          "year": 2014,
+          "primary_category": "cs.LG",
+          "is_best": true
+        }
+      ],
+      "comment": null
+    },
+    {
+      "id": "q4a",
+      "parent_question": "q4",
+      "query": "karpathy paper on dense captioning, describing regions of an image",
+      "author": "Andrej Karpathy",
+      "author_variants": [
+        "Andrej Karpathy"
+      ],
+      "keywords": [
+        "dense captioning"
+      ],
+      "expected_ids": [
+        "1511.07571"
+      ],
+      "best_ids": [
+        "1511.07571"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1511.07571",
+          "title": "DenseCap: Fully Convolutional Localization Networks for Dense Captioning",
+          "year": 2015,
+          "primary_category": "cs.CV",
+          "is_best": true
+        }
+      ],
+      "comment": null
+    },
+    {
+      "id": "q4b",
+      "parent_question": "q4",
+      "query": "find papers by andrej karpathy on matching images with sentences",
+      "author": "Andrej Karpathy",
+      "author_variants": [
+        "Andrej Karpathy"
+      ],
+      "keywords": [
+        "image-sentence matching",
+        "image-sentence retrieval"
+      ],
+      "expected_ids": [
+        "1406.5679",
+        "1412.2306"
+      ],
+      "best_ids": [
+        "1406.5679",
+        "1412.2306"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1406.5679",
+          "title": "Deep Fragment Embeddings for Bidirectional Image Sentence Mapping",
+          "year": 2014,
+          "primary_category": "cs.CV",
+          "is_best": true
+        },
+        {
+          "arxiv_id": "1412.2306",
+          "title": "Deep Visual-Semantic Alignments for Generating Image Descriptions",
+          "year": 2014,
+          "primary_category": "cs.CV",
+          "is_best": true
+        }
+      ],
+      "comment": null
+    },
+    {
+      "id": "q5a",
+      "parent_question": "q5",
+      "query": "alec radford paper on speech recognition trained on a huge amount of audio from the internet",
+      "author": "Alec Radford",
+      "author_variants": [
+        "Alec Radford"
+      ],
+      "keywords": [
+        "speech recognition",
+        "weak supervision"
+      ],
+      "expected_ids": [
+        "2212.04356"
+      ],
+      "best_ids": [
+        "2212.04356"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "2212.04356",
+          "title": "Robust Speech Recognition via Large-Scale Weak Supervision",
+          "year": 2022,
+          "primary_category": "eess.AS",
+          "is_best": true
+        }
+      ],
+      "comment": null
+    },
+    {
+      "id": "q5b",
+      "parent_question": "q5",
+      "query": "find me radford's paper about generating images from text",
+      "author": "Alec Radford",
+      "author_variants": [
+        "Alec Radford"
+      ],
+      "keywords": [
+        "text-to-image"
+      ],
+      "expected_ids": [
+        "2102.12092"
+      ],
+      "best_ids": [
+        "2102.12092"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "2102.12092",
+          "title": "Zero-Shot Text-to-Image Generation",
+          "year": 2021,
+          "primary_category": "cs.CV",
+          "is_best": true
+        }
+      ],
+      "comment": null
+    },
+    {
+      "id": "q6a",
+      "parent_question": "q6",
+      "query": "hinton papers using capsule networks to detect adversarial images",
+      "author": "Geoffrey Hinton",
+      "author_variants": [
+        "Geoffrey E Hinton",
+        "Geoffrey E. Hinton",
+        "Geoffrey Hinton"
+      ],
+      "keywords": [
+        "capsule networks",
+        "adversarial images"
+      ],
+      "expected_ids": [
+        "1811.06969",
+        "1907.02957",
+        "2002.07405"
+      ],
+      "best_ids": [
+        "1811.06969",
+        "1907.02957"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1811.06969",
+          "title": "DARCCC: Detecting Adversaries by Reconstruction from Class Conditional Capsules",
+          "year": 2018,
+          "primary_category": "cs.LG",
+          "is_best": true
+        },
+        {
+          "arxiv_id": "1907.02957",
+          "title": "Detecting and Diagnosing Adversarial Images with Class-Conditional Capsule Reconstructions",
+          "year": 2019,
+          "primary_category": "cs.LG",
+          "is_best": true
+        },
+        {
+          "arxiv_id": "2002.07405",
+          "title": "Deflecting Adversarial Attacks",
+          "year": 2020,
+          "primary_category": "cs.LG",
+          "is_best": false
+        }
+      ],
+      "comment": "Best = papers whose main contribution is detecting adversarial images with capsules; 2002.07405 also detects them but focuses on defending against attacks."
+    },
+    {
+      "id": "q6b",
+      "parent_question": "q6",
+      "query": "geoffrey hinton capsules for 3d point clouds",
+      "author": "Geoffrey Hinton",
+      "author_variants": [
+        "Geoffrey E Hinton",
+        "Geoffrey E. Hinton",
+        "Geoffrey Hinton"
+      ],
+      "keywords": [
+        "capsules",
+        "3D point clouds"
+      ],
+      "expected_ids": [
+        "2012.04718"
+      ],
+      "best_ids": [
+        "2012.04718"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "2012.04718",
+          "title": "Canonical Capsules: Self-Supervised Capsules in Canonical Pose",
+          "year": 2020,
+          "primary_category": "cs.CV",
+          "is_best": true
+        }
+      ],
+      "comment": null
+    }
+  ]
+}
