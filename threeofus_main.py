@@ -1952,6 +1952,8 @@ Tools:
 - search_papers(query, author, year_from, year_to): hybrid search + reranker; returns up to {AGENT_CANDIDATES}
   candidates, best first, each with its rerank_rank and relevance (0-1). Use a focused topic as
   query without leaving out any technical terms or existing full form of an abbreviation in the input text. Use author / year filters ONLY when the question names them; never add a year range on your own (query may be empty when author is given).
+  A single year is searched as that year +-1, because users often misremember it; if the paper you cite is from
+  a different year than the user gave, say so.
   Split a question with several parts into several searches.
 - get_paper(arxiv_id): the full abstract and ALL authors of one paper, when a search snippet is not enough
   (search results list at most 5 authors).
@@ -2112,6 +2114,8 @@ DATE_HINT_RE = re.compile(
     r"\b(?:19|20)\d{2}s?\b|\b(?:recent(?:ly)?|latest|newest|newer|older|oldest|since|until|till|before|after"
     r"|prior\s+to|this\s+year|last\s+year|nowadays|decade|years?\s+ago"
     r"|(?:last|past)\s+(?:\d+|few|two|three|four|five|ten)\s+years?)\b", re.IGNORECASE)
+# The user typed the year with the year= key: an exact year then stays exact (no +-1 widening)
+YEAR_KEY_RE = re.compile(r"\byear\s*=", re.IGNORECASE)
 
 
 def to_int(value) -> int | None:
@@ -2152,6 +2156,13 @@ def agent_tools(found: dict, steps: list[str], shown: list[dict], known: dict[st
             steps.append(f"[validation] ADJUSTED: search #{n}: start year {y_from} is after end year {y_to}; "
                          "swapped them.")
             y_from, y_to = y_to, y_from
+        years_requested = [y_from, y_to]   # what the model asked for, before widening/clamping (eval trace)
+        # A single year written in plain words is often off by one (users remember the conference year, arXiv
+        # stores the first-version year): search that year +-1. A year typed with the year= key stays exact.
+        if y_from and y_from == y_to and not YEAR_KEY_RE.search(date_text):
+            steps.append(f"[validation] ADJUSTED: search #{n}: single year {y_from} widened to "
+                         f"{y_from - 1}-{y_to + 1} (years given in words are often off by one).")
+            y_from, y_to = y_from - 1, y_to + 1
         # a bound at or beyond the database's own range filters nothing: drop it (e.g. 2007-2026 = no filter)
         asked_from, asked_to = y_from, y_to
         y_from = y_from if y_from and y_from > DB_FIRST_YEAR else None
@@ -2216,7 +2227,8 @@ def agent_tools(found: dict, steps: list[str], shown: list[dict], known: dict[st
             if h not in picked:
                 picked.append(h)
         top = sorted(picked, key=lambda h: rerank_rank_of[h.arxiv_id])   # best reranker score first
-        searches.append({"query": topic, "authors": authors, "year_from": y_from, "year_to": y_to, "k": k,
+        searches.append({"query": topic, "authors": authors, "year_from": y_from, "year_to": y_to,
+                         "years_requested": years_requested, "k": k,
                          "last_name_only": bool(last_name_only), "cutoff": rerank_cutoff(),
                          "ranked": [{"arxiv_id": h.arxiv_id, "rerank_score": round(s, 5),
                                      "pool": "survey" if is_survey(h) else "paper"} for h, s in zip(ranked, scores)],

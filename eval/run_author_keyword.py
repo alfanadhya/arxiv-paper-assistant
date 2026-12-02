@@ -5,6 +5,7 @@ best_ids. Protocol: eval_final/author_keyword_agent_protocol.md.
 Run from the project folder (Qdrant and Ollama must be up):
     python -X utf8 eval/run_author_keyword.py                  # all questions
     python -X utf8 eval/run_author_keyword.py q3a q2b q6a      # only these question ids
+    python -X utf8 eval/run_author_keyword.py --questions eval_final/wrong_year_title_questions.json --name wrong_year_agent
 
 Output, in a new folder eval/runs/<YYYYMMDD-HHMM>_author_keyword_agent/:
     records.jsonl         one line per question, written as soon as it is done
@@ -50,16 +51,20 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("ids", nargs="*", help="question ids to run, e.g. q3a q2b (default: all)")
     ap.add_argument("--tag", help="suffix for the run folder name, e.g. --tag qdrant_server_all12")
+    ap.add_argument("--questions", type=Path, default=QUESTIONS,
+                    help="questions file in the same format (default: eval_final/author_keyword_questions.json)")
+    ap.add_argument("--name", default="author_keyword_agent", help="run folder name after the timestamp")
     args = ap.parse_args()
+    questions_file = args.questions.resolve()
 
-    questions = json.load(QUESTIONS.open(encoding="utf-8"))["questions"]
+    questions = json.load(questions_file.open(encoding="utf-8"))["questions"]
     if args.ids:
         unknown = set(args.ids) - {q["id"] for q in questions}
         if unknown:
             raise SystemExit(f"Unknown question ids: {sorted(unknown)}")
         questions = [q for q in questions if q["id"] in args.ids]
 
-    run_id = f"{datetime.now():%Y%m%d-%H%M}_author_keyword_agent" + (f"_{args.tag}" if args.tag else "")
+    run_id = f"{datetime.now():%Y%m%d-%H%M}_{args.name}" + (f"_{args.tag}" if args.tag else "")
     out = RUNS / run_id
     out.mkdir(parents=True, exist_ok=False)
     sys.stdout = Tee(out / "run_log.txt")
@@ -84,7 +89,7 @@ def main():
     version = dict(system_version(app, retriever, "author_keyword", "none"), runner_version="run_author_keyword v1",
                    rerank_cutoff=app.RERANK_CUTOFF, max_papers=app.MAX_PAPERS,
                    agent_candidates=app.AGENT_CANDIDATES,   # N+2: papers one agent search can send to the LLM
-                   ground_truth_file=str(QUESTIONS.relative_to(ROOT)))
+                   ground_truth_file=str(questions_file.relative_to(ROOT)))
     (out / "system_version.json").write_text(json.dumps(version, indent=2, ensure_ascii=False), encoding="utf-8")
 
     for i, q in enumerate(questions, start=1):

@@ -1,0 +1,246 @@
+Run 20261202-1509_wrong_year_agent_pm1: 40 question(s), no mode key (agent route)
+Loading the embedding models and connecting to Qdrant (http://localhost:6333, 'sebun_bge768_hybrid_full')...
+Loading the reranker BAAI/bge-reranker-base on cuda...
+
+[1/40] y01_correct  26.63s  mode=agent  query: find me the paper "Exploiting Similarities among Languages for Machine Translation" from 2013
+  search: query='Exploiting Similarities among Languages for Machine Translation' authors=[] years=2012-2014 qdrant=30 sent_to_llm=1
+  shown: ['1309.4168']
+  expected shown 1/1, best shown 1/1, other shown []
+    1309.4168: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[2/40] y01_no_year  8.96s  mode=agent  query: find me the paper "Exploiting Similarities among Languages for Machine Translation"
+  search: query='Exploiting Similarities among Languages for Machine Translation' authors=[] years=None-None qdrant=30 sent_to_llm=5
+  shown: ['1309.4168']
+  expected shown 1/1, best shown 1/1, other shown []
+    1309.4168: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[3/40] y01_plus1  23.1s  mode=agent  query: find me the paper "Exploiting Similarities among Languages for Machine Translation" from 2014
+  search: query='Exploiting Similarities among Languages for Machine Translation' authors=[] years=2013-2015 qdrant=30 sent_to_llm=1
+  shown: ['1309.4168']
+  expected shown 1/1, best shown 1/1, other shown []
+    1309.4168: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[4/40] y01_minus1  25.45s  mode=agent  query: find me the paper "Exploiting Similarities among Languages for Machine Translation" from 2012
+  search: query='Exploiting Similarities among Languages for Machine Translation' authors=[] years=2011-2013 qdrant=30 sent_to_llm=1
+  shown: ['1309.4168']
+  expected shown 1/1, best shown 1/1, other shown []
+    1309.4168: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[5/40] y02_correct  13.1s  mode=agent  query: find me the paper "Auto-Encoding Variational Bayes" from 2013
+  search: query='Auto-Encoding Variational Bayes' authors=[] years=2012-2014 qdrant=30 sent_to_llm=1
+  shown: ['1312.6114']
+  expected shown 1/1, best shown 1/1, other shown []
+    1312.6114: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[6/40] y02_no_year  10.76s  mode=agent  query: find me the paper "Auto-Encoding Variational Bayes"
+  search: query='Auto-Encoding Variational Bayes' authors=[] years=None-None qdrant=30 sent_to_llm=5
+  shown: ['2208.07818']
+  expected shown 0/1, best shown 0/1, other shown ['2208.07818']
+    1312.6114: {'qdrant': 3, 'reranked': 18, 'sent_to_llm': None, 'llm_selected': None}
+
+[7/40] y02_plus1  17.99s  mode=agent  query: find me the paper "Auto-Encoding Variational Bayes" from 2014
+  search: query='Auto-Encoding Variational Bayes' authors=[] years=2013-2015 qdrant=30 sent_to_llm=1
+  shown: ['1312.6114']
+  expected shown 1/1, best shown 1/1, other shown []
+    1312.6114: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[8/40] y02_minus1  29.93s  mode=agent  query: find me the paper "Auto-Encoding Variational Bayes" from 2012
+  search: query='Auto-Encoding Variational Bayes' authors=[] years=2012-None qdrant=30 sent_to_llm=5
+  shown: []
+  expected shown 0/1, best shown 0/1, other shown []
+    1312.6114: {'qdrant': 3, 'reranked': 18, 'sent_to_llm': None, 'llm_selected': None}
+  errors: [] warnings: ['Ids not found by the search (may be invented): 1312.6119.']
+
+[9/40] y03_correct  18.67s  mode=agent  query: find me the paper "Semi-Supervised Learning with Deep Generative Models" from 2014
+  search: query='Semi-Supervised Learning with Deep Generative Models' authors=[] years=2013-2015 qdrant=30 sent_to_llm=5
+  shown: ['1406.5298']
+  expected shown 1/1, best shown 1/1, other shown []
+    1406.5298: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[10/40] y03_no_year  9.11s  mode=agent  query: find me the paper "Semi-Supervised Learning with Deep Generative Models"
+  search: query='Semi-Supervised Learning with Deep Generative Models' authors=[] years=None-None qdrant=30 sent_to_llm=5
+  shown: ['1406.5298', '2101.10717', '1608.05983']
+  expected shown 1/1, best shown 1/1, other shown ['2101.10717', '1608.05983']
+    1406.5298: {'qdrant': 6, 'reranked': 2, 'sent_to_llm': 2, 'llm_selected': 1}
+
+[11/40] y03_plus1  19.78s  mode=agent  query: find me the paper "Semi-Supervised Learning with Deep Generative Models" from 2015
+  search: query='Semi-Supervised Learning with Deep Generative Models' authors=[] years=2014-2016 qdrant=30 sent_to_llm=5
+  shown: ['1406.5298']
+  expected shown 1/1, best shown 1/1, other shown []
+    1406.5298: {'qdrant': 4, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[12/40] y03_minus1  16.06s  mode=agent  query: find me the paper "Semi-Supervised Learning with Deep Generative Models" from 2013
+  search: query='Semi-Supervised Learning with Deep Generative Models' authors=[] years=2012-2014 qdrant=30 sent_to_llm=4
+  shown: ['1406.5298']
+  expected shown 1/1, best shown 1/1, other shown []
+    1406.5298: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[13/40] y04_correct  15.1s  mode=agent  query: find me the paper "Deep Visual-Semantic Alignments for Generating Image Descriptions" from 2014
+  search: query='Deep Visual-Semantic Alignments for Generating Image Descriptions' authors=[] years=2013-2015 qdrant=30 sent_to_llm=2
+  shown: ['1412.2306', '1411.4952']
+  expected shown 1/1, best shown 1/1, other shown ['1411.4952']
+    1412.2306: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[14/40] y04_no_year  9.22s  mode=agent  query: find me the paper "Deep Visual-Semantic Alignments for Generating Image Descriptions"
+  search: query='Deep Visual-Semantic Alignments for Generating Image Descriptions' authors=[] years=None-None qdrant=30 sent_to_llm=4
+  shown: ['1412.2306']
+  expected shown 1/1, best shown 1/1, other shown []
+    1412.2306: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[15/40] y04_plus1  19.01s  mode=agent  query: find me the paper "Deep Visual-Semantic Alignments for Generating Image Descriptions" from 2015
+  search: query='Deep Visual-Semantic Alignments for Generating Image Descriptions' authors=[] years=2014-2016 qdrant=30 sent_to_llm=3
+  shown: ['1412.2306']
+  expected shown 1/1, best shown 1/1, other shown []
+    1412.2306: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[16/40] y04_minus1  27.18s  mode=agent  query: find me the paper "Deep Visual-Semantic Alignments for Generating Image Descriptions" from 2013
+  search: query='Deep Visual-Semantic Alignments for Generating Image Descriptions' authors=[] years=2012-2014 qdrant=30 sent_to_llm=2
+  shown: ['1412.2306']
+  expected shown 1/1, best shown 1/1, other shown []
+    1412.2306: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[17/40] y05_correct  20.88s  mode=agent  query: find me the paper "DenseCap: Fully Convolutional Localization Networks for Dense Captioning" from 2015
+  search: query='DenseCap: Fully Convolutional Localization Networks for Dense Captioning' authors=[] years=2014-2016 qdrant=30 sent_to_llm=1
+  shown: ['1511.07571']
+  expected shown 1/1, best shown 1/1, other shown []
+    1511.07571: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[18/40] y05_no_year  14.35s  mode=agent  query: find me the paper "DenseCap: Fully Convolutional Localization Networks for Dense Captioning"
+  search: query='DenseCap: Fully Convolutional Localization Networks for Dense Captioning' authors=[] years=None-None qdrant=30 sent_to_llm=2
+  shown: ['1511.07571']
+  expected shown 1/1, best shown 1/1, other shown []
+    1511.07571: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[19/40] y05_plus1  31.01s  mode=agent  query: find me the paper "DenseCap: Fully Convolutional Localization Networks for Dense Captioning" from 2016
+  search: query='DenseCap: Fully Convolutional Localization Networks for Dense Captioning' authors=[] years=2015-2017 qdrant=30 sent_to_llm=2
+  shown: ['1511.07571']
+  expected shown 1/1, best shown 1/1, other shown []
+    1511.07571: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[20/40] y05_minus1  21.64s  mode=agent  query: find me the paper "DenseCap: Fully Convolutional Localization Networks for Dense Captioning" from 2014
+  search: query='DenseCap: Fully Convolutional Localization Networks for Dense Captioning' authors=[] years=2013-2015 qdrant=30 sent_to_llm=1
+  shown: ['1511.07571']
+  expected shown 1/1, best shown 1/1, other shown []
+    1511.07571: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[21/40] y06_correct  24.62s  mode=agent  query: find me the paper "Enriching Word Vectors with Subword Information" from 2016
+  search: query='Enriching Word Vectors with Subword Information' authors=[] years=2015-2017 qdrant=30 sent_to_llm=2
+  shown: ['1607.04606']
+  expected shown 1/1, best shown 1/1, other shown []
+    1607.04606: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[22/40] y06_no_year  8.01s  mode=agent  query: find me the paper "Enriching Word Vectors with Subword Information"
+  search: query='Enriching Word Vectors with Subword Information' authors=[] years=None-None qdrant=30 sent_to_llm=5
+  shown: ['1607.04606']
+  expected shown 1/1, best shown 1/1, other shown []
+    1607.04606: {'qdrant': 5, 'reranked': 2, 'sent_to_llm': 2, 'llm_selected': 1}
+
+[23/40] y06_plus1  21.27s  mode=agent  query: find me the paper "Enriching Word Vectors with Subword Information" from 2017
+  search: query='Enriching Word Vectors with Subword Information' authors=[] years=2016-2018 qdrant=30 sent_to_llm=5
+  shown: ['1607.04606']
+  expected shown 1/1, best shown 1/1, other shown []
+    1607.04606: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[24/40] y06_minus1  19.59s  mode=agent  query: find me the paper "Enriching Word Vectors with Subword Information" from 2015
+  search: query='Enriching Word Vectors with Subword Information' authors=[] years=2014-2016 qdrant=30 sent_to_llm=1
+  shown: ['1607.04606']
+  expected shown 1/1, best shown 1/1, other shown []
+    1607.04606: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[25/40] y07_correct  30.35s  mode=agent  query: find me the paper "Self-Attention with Relative Position Representations" from 2018
+  search: query='Self-Attention with Relative Position Representations' authors=[] years=2017-2019 qdrant=30 sent_to_llm=4
+  shown: ['1803.02155', '1807.03052', '1909.00383']
+  expected shown 1/1, best shown 1/1, other shown ['1807.03052', '1909.00383']
+    1803.02155: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[26/40] y07_no_year  9.33s  mode=agent  query: find me the paper "Self-Attention with Relative Position Representations"
+  search: query='Self-Attention with Relative Position Representations' authors=[] years=None-None qdrant=30 sent_to_llm=5
+  shown: ['1803.02155']
+  expected shown 1/1, best shown 1/1, other shown []
+    1803.02155: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[27/40] y07_plus1  23.98s  mode=agent  query: find me the paper "Self-Attention with Relative Position Representations" from 2019
+  search: query='Self-Attention with Relative Position Representations' authors=[] years=2018-2020 qdrant=30 sent_to_llm=5
+  shown: ['1803.02155', '1909.00383', '1911.11899']
+  expected shown 1/1, best shown 1/1, other shown ['1909.00383', '1911.11899']
+    1803.02155: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[28/40] y07_minus1  19.05s  mode=agent  query: find me the paper "Self-Attention with Relative Position Representations" from 2017
+  search: query='Self-Attention with Relative Position Representations' authors=[] years=2016-2018 qdrant=30 sent_to_llm=2
+  shown: ['1803.02155']
+  expected shown 1/1, best shown 1/1, other shown []
+    1803.02155: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[29/40] y08_correct  18.38s  mode=agent  query: find me the paper "Stand-Alone Self-Attention in Vision Models" from 2019
+  search: query='Stand-Alone Self-Attention in Vision Models' authors=[] years=2018-2020 qdrant=30 sent_to_llm=3
+  shown: ['1906.05909']
+  expected shown 1/1, best shown 1/1, other shown []
+    1906.05909: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[30/40] y08_no_year  8.57s  mode=agent  query: find me the paper "Stand-Alone Self-Attention in Vision Models"
+  search: query='Stand-Alone Self-Attention in Vision Models' authors=[] years=None-None qdrant=30 sent_to_llm=5
+  shown: ['1906.05909']
+  expected shown 1/1, best shown 1/1, other shown []
+    1906.05909: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[31/40] y08_plus1  23.86s  mode=agent  query: find me the paper "Stand-Alone Self-Attention in Vision Models" from 2020
+  search: query='Stand-Alone Self-Attention in Vision Models' authors=[] years=2019-2021 qdrant=30 sent_to_llm=4
+  shown: ['1906.05909', '2010.00977']
+  expected shown 1/1, best shown 1/1, other shown ['2010.00977']
+    1906.05909: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[32/40] y08_minus1  13.22s  mode=agent  query: find me the paper "Stand-Alone Self-Attention in Vision Models" from 2018
+  search: query='Stand-Alone Self-Attention in Vision Models' authors=[] years=2017-2019 qdrant=30 sent_to_llm=2
+  shown: ['1906.05909']
+  expected shown 1/1, best shown 1/1, other shown []
+    1906.05909: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[33/40] y09_correct  37.98s  mode=agent  query: find me the paper "Zero-Shot Text-to-Image Generation" from 2021
+  search: query='Zero-Shot Text-to-Image Generation' authors=[] years=2020-2022 qdrant=30 sent_to_llm=5
+  shown: ['2102.12092']
+  expected shown 1/1, best shown 1/1, other shown []
+    2102.12092: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[34/40] y09_no_year  8.16s  mode=agent  query: find me the paper "Zero-Shot Text-to-Image Generation"
+  search: query='Zero-Shot Text-to-Image Generation' authors=[] years=None-None qdrant=30 sent_to_llm=5
+  shown: ['2102.12092', '2411.15466']
+  expected shown 1/1, best shown 1/1, other shown ['2411.15466']
+    2102.12092: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[35/40] y09_plus1  21.51s  mode=agent  query: find me the paper "Zero-Shot Text-to-Image Generation" from 2022
+  search: query='Zero-Shot Text-to-Image Generation' authors=[] years=2021-2023 qdrant=30 sent_to_llm=5
+  shown: ['2102.12092', '2204.04908', '2303.16105']
+  expected shown 1/1, best shown 1/1, other shown ['2204.04908', '2303.16105']
+    2102.12092: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[36/40] y09_minus1  19.6s  mode=agent  query: find me the paper "Zero-Shot Text-to-Image Generation" from 2020
+  search: query='Zero-Shot Text-to-Image Generation' authors=[] years=2019-2021 qdrant=30 sent_to_llm=5
+  shown: ['2102.12092']
+  expected shown 1/1, best shown 1/1, other shown []
+    2102.12092: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[37/40] y10_correct  14.77s  mode=agent  query: find me the paper "Robust Speech Recognition via Large-Scale Weak Supervision" from 2022
+  search: query='Robust Speech Recognition via Large-Scale Weak Supervision' authors=[] years=2021-2023 qdrant=30 sent_to_llm=2
+  shown: ['2212.04356']
+  expected shown 1/1, best shown 1/1, other shown []
+    2212.04356: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[38/40] y10_no_year  8.7s  mode=agent  query: find me the paper "Robust Speech Recognition via Large-Scale Weak Supervision"
+  search: query='Robust Speech Recognition via Large-Scale Weak Supervision' authors=[] years=None-None qdrant=30 sent_to_llm=4
+  shown: ['2212.04356']
+  expected shown 1/1, best shown 1/1, other shown []
+    2212.04356: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[39/40] y10_plus1  20.7s  mode=agent  query: find me the paper "Robust Speech Recognition via Large-Scale Weak Supervision" from 2023
+  search: query='Robust Speech Recognition via Large-Scale Weak Supervision' authors=[] years=2022-2024 qdrant=30 sent_to_llm=2
+  shown: ['2212.04356']
+  expected shown 1/1, best shown 1/1, other shown []
+    2212.04356: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[40/40] y10_minus1  23.46s  mode=agent  query: find me the paper "Robust Speech Recognition via Large-Scale Weak Supervision" from 2021
+  search: query='Robust Speech Recognition via Large-Scale Weak Supervision' authors=[] years=2020-2022 qdrant=30 sent_to_llm=2
+  shown: ['2212.04356']
+  expected shown 1/1, best shown 1/1, other shown []
+    2212.04356: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+Records: C:\Users\COM\Desktop\rag course proj\eval\runs\20261202-1509_wrong_year_agent_pm1\records.jsonl

@@ -1,0 +1,1093 @@
+{
+  "dataset": "arxiv-title-wrong-year-retrieval",
+  "version": "1.0",
+  "created": "2026-12-02",
+  "comments": [
+    "Each paper is asked four times with the same wording; only the year changes.",
+    "Controls: correct year and no year. Test variants: +1 and -1.",
+    "Database years run 1990-2026; every given_year is inside that range.",
+    "true_year is the year of the first arXiv version (v1)."
+  ],
+  "questions": [
+    {
+      "id": "y01_correct",
+      "paper_group": "y01",
+      "variant": "correct",
+      "is_control": true,
+      "query": "find me the paper \"Exploiting Similarities among Languages for Machine Translation\" from 2013",
+      "title": "Exploiting Similarities among Languages for Machine Translation",
+      "true_year": 2013,
+      "given_year": 2013,
+      "year_offset": 0,
+      "title_type": "specific",
+      "expected_ids": [
+        "1309.4168"
+      ],
+      "best_ids": [
+        "1309.4168"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1309.4168",
+          "title": "Exploiting Similarities among Languages for Machine Translation",
+          "year": 2013,
+          "primary_category": "cs.CL"
+        }
+      ],
+      "comment": null
+    },
+    {
+      "id": "y01_no_year",
+      "paper_group": "y01",
+      "variant": "no_year",
+      "is_control": true,
+      "query": "find me the paper \"Exploiting Similarities among Languages for Machine Translation\"",
+      "title": "Exploiting Similarities among Languages for Machine Translation",
+      "true_year": 2013,
+      "given_year": null,
+      "year_offset": null,
+      "title_type": "specific",
+      "expected_ids": [
+        "1309.4168"
+      ],
+      "best_ids": [
+        "1309.4168"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1309.4168",
+          "title": "Exploiting Similarities among Languages for Machine Translation",
+          "year": 2013,
+          "primary_category": "cs.CL"
+        }
+      ],
+      "comment": null
+    },
+    {
+      "id": "y01_plus1",
+      "paper_group": "y01",
+      "variant": "plus1",
+      "is_control": false,
+      "query": "find me the paper \"Exploiting Similarities among Languages for Machine Translation\" from 2014",
+      "title": "Exploiting Similarities among Languages for Machine Translation",
+      "true_year": 2013,
+      "given_year": 2014,
+      "year_offset": 1,
+      "title_type": "specific",
+      "expected_ids": [
+        "1309.4168"
+      ],
+      "best_ids": [
+        "1309.4168"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1309.4168",
+          "title": "Exploiting Similarities among Languages for Machine Translation",
+          "year": 2013,
+          "primary_category": "cs.CL"
+        }
+      ],
+      "comment": null
+    },
+    {
+      "id": "y01_minus1",
+      "paper_group": "y01",
+      "variant": "minus1",
+      "is_control": false,
+      "query": "find me the paper \"Exploiting Similarities among Languages for Machine Translation\" from 2012",
+      "title": "Exploiting Similarities among Languages for Machine Translation",
+      "true_year": 2013,
+      "given_year": 2012,
+      "year_offset": -1,
+      "title_type": "specific",
+      "expected_ids": [
+        "1309.4168"
+      ],
+      "best_ids": [
+        "1309.4168"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1309.4168",
+          "title": "Exploiting Similarities among Languages for Machine Translation",
+          "year": 2013,
+          "primary_category": "cs.CL"
+        }
+      ],
+      "comment": null
+    },
+    {
+      "id": "y02_correct",
+      "paper_group": "y02",
+      "variant": "correct",
+      "is_control": true,
+      "query": "find me the paper \"Auto-Encoding Variational Bayes\" from 2013",
+      "title": "Auto-Encoding Variational Bayes",
+      "true_year": 2013,
+      "given_year": 2013,
+      "year_offset": 0,
+      "title_type": "generic",
+      "expected_ids": [
+        "1312.6114"
+      ],
+      "best_ids": [
+        "1312.6114"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1312.6114",
+          "title": "Auto-Encoding Variational Bayes",
+          "year": 2013,
+          "primary_category": "stat.ML"
+        }
+      ],
+      "comment": "Without a year filter the exact title ranks 23rd after reranking: later VAE tutorials and follow-ups with the same phrase in their titles score higher. With a 2013 or 2012-2014 filter it ranks 1st."
+    },
+    {
+      "id": "y02_no_year",
+      "paper_group": "y02",
+      "variant": "no_year",
+      "is_control": true,
+      "query": "find me the paper \"Auto-Encoding Variational Bayes\"",
+      "title": "Auto-Encoding Variational Bayes",
+      "true_year": 2013,
+      "given_year": null,
+      "year_offset": null,
+      "title_type": "generic",
+      "expected_ids": [
+        "1312.6114"
+      ],
+      "best_ids": [
+        "1312.6114"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1312.6114",
+          "title": "Auto-Encoding Variational Bayes",
+          "year": 2013,
+          "primary_category": "stat.ML"
+        }
+      ],
+      "comment": "Without a year filter the exact title ranks 23rd after reranking: later VAE tutorials and follow-ups with the same phrase in their titles score higher. With a 2013 or 2012-2014 filter it ranks 1st."
+    },
+    {
+      "id": "y02_plus1",
+      "paper_group": "y02",
+      "variant": "plus1",
+      "is_control": false,
+      "query": "find me the paper \"Auto-Encoding Variational Bayes\" from 2014",
+      "title": "Auto-Encoding Variational Bayes",
+      "true_year": 2013,
+      "given_year": 2014,
+      "year_offset": 1,
+      "title_type": "generic",
+      "expected_ids": [
+        "1312.6114"
+      ],
+      "best_ids": [
+        "1312.6114"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1312.6114",
+          "title": "Auto-Encoding Variational Bayes",
+          "year": 2013,
+          "primary_category": "stat.ML"
+        }
+      ],
+      "comment": "Without a year filter the exact title ranks 23rd after reranking: later VAE tutorials and follow-ups with the same phrase in their titles score higher. With a 2013 or 2012-2014 filter it ranks 1st."
+    },
+    {
+      "id": "y02_minus1",
+      "paper_group": "y02",
+      "variant": "minus1",
+      "is_control": false,
+      "query": "find me the paper \"Auto-Encoding Variational Bayes\" from 2012",
+      "title": "Auto-Encoding Variational Bayes",
+      "true_year": 2013,
+      "given_year": 2012,
+      "year_offset": -1,
+      "title_type": "generic",
+      "expected_ids": [
+        "1312.6114"
+      ],
+      "best_ids": [
+        "1312.6114"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1312.6114",
+          "title": "Auto-Encoding Variational Bayes",
+          "year": 2013,
+          "primary_category": "stat.ML"
+        }
+      ],
+      "comment": "Without a year filter the exact title ranks 23rd after reranking: later VAE tutorials and follow-ups with the same phrase in their titles score higher. With a 2013 or 2012-2014 filter it ranks 1st."
+    },
+    {
+      "id": "y03_correct",
+      "paper_group": "y03",
+      "variant": "correct",
+      "is_control": true,
+      "query": "find me the paper \"Semi-Supervised Learning with Deep Generative Models\" from 2014",
+      "title": "Semi-Supervised Learning with Deep Generative Models",
+      "true_year": 2014,
+      "given_year": 2014,
+      "year_offset": 0,
+      "title_type": "generic",
+      "expected_ids": [
+        "1406.5298"
+      ],
+      "best_ids": [
+        "1406.5298"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1406.5298",
+          "title": "Semi-Supervised Learning with Deep Generative Models",
+          "year": 2014,
+          "primary_category": "cs.LG"
+        }
+      ],
+      "comment": "Generic title: 32 other papers score at or above 0.7 against it with no year filter."
+    },
+    {
+      "id": "y03_no_year",
+      "paper_group": "y03",
+      "variant": "no_year",
+      "is_control": true,
+      "query": "find me the paper \"Semi-Supervised Learning with Deep Generative Models\"",
+      "title": "Semi-Supervised Learning with Deep Generative Models",
+      "true_year": 2014,
+      "given_year": null,
+      "year_offset": null,
+      "title_type": "generic",
+      "expected_ids": [
+        "1406.5298"
+      ],
+      "best_ids": [
+        "1406.5298"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1406.5298",
+          "title": "Semi-Supervised Learning with Deep Generative Models",
+          "year": 2014,
+          "primary_category": "cs.LG"
+        }
+      ],
+      "comment": "Generic title: 32 other papers score at or above 0.7 against it with no year filter."
+    },
+    {
+      "id": "y03_plus1",
+      "paper_group": "y03",
+      "variant": "plus1",
+      "is_control": false,
+      "query": "find me the paper \"Semi-Supervised Learning with Deep Generative Models\" from 2015",
+      "title": "Semi-Supervised Learning with Deep Generative Models",
+      "true_year": 2014,
+      "given_year": 2015,
+      "year_offset": 1,
+      "title_type": "generic",
+      "expected_ids": [
+        "1406.5298"
+      ],
+      "best_ids": [
+        "1406.5298"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1406.5298",
+          "title": "Semi-Supervised Learning with Deep Generative Models",
+          "year": 2014,
+          "primary_category": "cs.LG"
+        }
+      ],
+      "comment": "Generic title: 32 other papers score at or above 0.7 against it with no year filter."
+    },
+    {
+      "id": "y03_minus1",
+      "paper_group": "y03",
+      "variant": "minus1",
+      "is_control": false,
+      "query": "find me the paper \"Semi-Supervised Learning with Deep Generative Models\" from 2013",
+      "title": "Semi-Supervised Learning with Deep Generative Models",
+      "true_year": 2014,
+      "given_year": 2013,
+      "year_offset": -1,
+      "title_type": "generic",
+      "expected_ids": [
+        "1406.5298"
+      ],
+      "best_ids": [
+        "1406.5298"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1406.5298",
+          "title": "Semi-Supervised Learning with Deep Generative Models",
+          "year": 2014,
+          "primary_category": "cs.LG"
+        }
+      ],
+      "comment": "Generic title: 32 other papers score at or above 0.7 against it with no year filter."
+    },
+    {
+      "id": "y04_correct",
+      "paper_group": "y04",
+      "variant": "correct",
+      "is_control": true,
+      "query": "find me the paper \"Deep Visual-Semantic Alignments for Generating Image Descriptions\" from 2014",
+      "title": "Deep Visual-Semantic Alignments for Generating Image Descriptions",
+      "true_year": 2014,
+      "given_year": 2014,
+      "year_offset": 0,
+      "title_type": "specific",
+      "expected_ids": [
+        "1412.2306"
+      ],
+      "best_ids": [
+        "1412.2306"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1412.2306",
+          "title": "Deep Visual-Semantic Alignments for Generating Image Descriptions",
+          "year": 2014,
+          "primary_category": "cs.CV"
+        }
+      ],
+      "comment": null
+    },
+    {
+      "id": "y04_no_year",
+      "paper_group": "y04",
+      "variant": "no_year",
+      "is_control": true,
+      "query": "find me the paper \"Deep Visual-Semantic Alignments for Generating Image Descriptions\"",
+      "title": "Deep Visual-Semantic Alignments for Generating Image Descriptions",
+      "true_year": 2014,
+      "given_year": null,
+      "year_offset": null,
+      "title_type": "specific",
+      "expected_ids": [
+        "1412.2306"
+      ],
+      "best_ids": [
+        "1412.2306"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1412.2306",
+          "title": "Deep Visual-Semantic Alignments for Generating Image Descriptions",
+          "year": 2014,
+          "primary_category": "cs.CV"
+        }
+      ],
+      "comment": null
+    },
+    {
+      "id": "y04_plus1",
+      "paper_group": "y04",
+      "variant": "plus1",
+      "is_control": false,
+      "query": "find me the paper \"Deep Visual-Semantic Alignments for Generating Image Descriptions\" from 2015",
+      "title": "Deep Visual-Semantic Alignments for Generating Image Descriptions",
+      "true_year": 2014,
+      "given_year": 2015,
+      "year_offset": 1,
+      "title_type": "specific",
+      "expected_ids": [
+        "1412.2306"
+      ],
+      "best_ids": [
+        "1412.2306"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1412.2306",
+          "title": "Deep Visual-Semantic Alignments for Generating Image Descriptions",
+          "year": 2014,
+          "primary_category": "cs.CV"
+        }
+      ],
+      "comment": null
+    },
+    {
+      "id": "y04_minus1",
+      "paper_group": "y04",
+      "variant": "minus1",
+      "is_control": false,
+      "query": "find me the paper \"Deep Visual-Semantic Alignments for Generating Image Descriptions\" from 2013",
+      "title": "Deep Visual-Semantic Alignments for Generating Image Descriptions",
+      "true_year": 2014,
+      "given_year": 2013,
+      "year_offset": -1,
+      "title_type": "specific",
+      "expected_ids": [
+        "1412.2306"
+      ],
+      "best_ids": [
+        "1412.2306"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1412.2306",
+          "title": "Deep Visual-Semantic Alignments for Generating Image Descriptions",
+          "year": 2014,
+          "primary_category": "cs.CV"
+        }
+      ],
+      "comment": null
+    },
+    {
+      "id": "y05_correct",
+      "paper_group": "y05",
+      "variant": "correct",
+      "is_control": true,
+      "query": "find me the paper \"DenseCap: Fully Convolutional Localization Networks for Dense Captioning\" from 2015",
+      "title": "DenseCap: Fully Convolutional Localization Networks for Dense Captioning",
+      "true_year": 2015,
+      "given_year": 2015,
+      "year_offset": 0,
+      "title_type": "specific",
+      "expected_ids": [
+        "1511.07571"
+      ],
+      "best_ids": [
+        "1511.07571"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1511.07571",
+          "title": "DenseCap: Fully Convolutional Localization Networks for Dense Captioning",
+          "year": 2015,
+          "primary_category": "cs.CV"
+        }
+      ],
+      "comment": null
+    },
+    {
+      "id": "y05_no_year",
+      "paper_group": "y05",
+      "variant": "no_year",
+      "is_control": true,
+      "query": "find me the paper \"DenseCap: Fully Convolutional Localization Networks for Dense Captioning\"",
+      "title": "DenseCap: Fully Convolutional Localization Networks for Dense Captioning",
+      "true_year": 2015,
+      "given_year": null,
+      "year_offset": null,
+      "title_type": "specific",
+      "expected_ids": [
+        "1511.07571"
+      ],
+      "best_ids": [
+        "1511.07571"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1511.07571",
+          "title": "DenseCap: Fully Convolutional Localization Networks for Dense Captioning",
+          "year": 2015,
+          "primary_category": "cs.CV"
+        }
+      ],
+      "comment": null
+    },
+    {
+      "id": "y05_plus1",
+      "paper_group": "y05",
+      "variant": "plus1",
+      "is_control": false,
+      "query": "find me the paper \"DenseCap: Fully Convolutional Localization Networks for Dense Captioning\" from 2016",
+      "title": "DenseCap: Fully Convolutional Localization Networks for Dense Captioning",
+      "true_year": 2015,
+      "given_year": 2016,
+      "year_offset": 1,
+      "title_type": "specific",
+      "expected_ids": [
+        "1511.07571"
+      ],
+      "best_ids": [
+        "1511.07571"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1511.07571",
+          "title": "DenseCap: Fully Convolutional Localization Networks for Dense Captioning",
+          "year": 2015,
+          "primary_category": "cs.CV"
+        }
+      ],
+      "comment": null
+    },
+    {
+      "id": "y05_minus1",
+      "paper_group": "y05",
+      "variant": "minus1",
+      "is_control": false,
+      "query": "find me the paper \"DenseCap: Fully Convolutional Localization Networks for Dense Captioning\" from 2014",
+      "title": "DenseCap: Fully Convolutional Localization Networks for Dense Captioning",
+      "true_year": 2015,
+      "given_year": 2014,
+      "year_offset": -1,
+      "title_type": "specific",
+      "expected_ids": [
+        "1511.07571"
+      ],
+      "best_ids": [
+        "1511.07571"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1511.07571",
+          "title": "DenseCap: Fully Convolutional Localization Networks for Dense Captioning",
+          "year": 2015,
+          "primary_category": "cs.CV"
+        }
+      ],
+      "comment": null
+    },
+    {
+      "id": "y06_correct",
+      "paper_group": "y06",
+      "variant": "correct",
+      "is_control": true,
+      "query": "find me the paper \"Enriching Word Vectors with Subword Information\" from 2016",
+      "title": "Enriching Word Vectors with Subword Information",
+      "true_year": 2016,
+      "given_year": 2016,
+      "year_offset": 0,
+      "title_type": "specific",
+      "expected_ids": [
+        "1607.04606"
+      ],
+      "best_ids": [
+        "1607.04606"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1607.04606",
+          "title": "Enriching Word Vectors with Subword Information",
+          "year": 2016,
+          "primary_category": "cs.CL"
+        }
+      ],
+      "comment": "With no year filter the exact title ranks 2nd after reranking, behind 1910.11536."
+    },
+    {
+      "id": "y06_no_year",
+      "paper_group": "y06",
+      "variant": "no_year",
+      "is_control": true,
+      "query": "find me the paper \"Enriching Word Vectors with Subword Information\"",
+      "title": "Enriching Word Vectors with Subword Information",
+      "true_year": 2016,
+      "given_year": null,
+      "year_offset": null,
+      "title_type": "specific",
+      "expected_ids": [
+        "1607.04606"
+      ],
+      "best_ids": [
+        "1607.04606"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1607.04606",
+          "title": "Enriching Word Vectors with Subword Information",
+          "year": 2016,
+          "primary_category": "cs.CL"
+        }
+      ],
+      "comment": "With no year filter the exact title ranks 2nd after reranking, behind 1910.11536."
+    },
+    {
+      "id": "y06_plus1",
+      "paper_group": "y06",
+      "variant": "plus1",
+      "is_control": false,
+      "query": "find me the paper \"Enriching Word Vectors with Subword Information\" from 2017",
+      "title": "Enriching Word Vectors with Subword Information",
+      "true_year": 2016,
+      "given_year": 2017,
+      "year_offset": 1,
+      "title_type": "specific",
+      "expected_ids": [
+        "1607.04606"
+      ],
+      "best_ids": [
+        "1607.04606"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1607.04606",
+          "title": "Enriching Word Vectors with Subword Information",
+          "year": 2016,
+          "primary_category": "cs.CL"
+        }
+      ],
+      "comment": "With no year filter the exact title ranks 2nd after reranking, behind 1910.11536."
+    },
+    {
+      "id": "y06_minus1",
+      "paper_group": "y06",
+      "variant": "minus1",
+      "is_control": false,
+      "query": "find me the paper \"Enriching Word Vectors with Subword Information\" from 2015",
+      "title": "Enriching Word Vectors with Subword Information",
+      "true_year": 2016,
+      "given_year": 2015,
+      "year_offset": -1,
+      "title_type": "specific",
+      "expected_ids": [
+        "1607.04606"
+      ],
+      "best_ids": [
+        "1607.04606"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1607.04606",
+          "title": "Enriching Word Vectors with Subword Information",
+          "year": 2016,
+          "primary_category": "cs.CL"
+        }
+      ],
+      "comment": "With no year filter the exact title ranks 2nd after reranking, behind 1910.11536."
+    },
+    {
+      "id": "y07_correct",
+      "paper_group": "y07",
+      "variant": "correct",
+      "is_control": true,
+      "query": "find me the paper \"Self-Attention with Relative Position Representations\" from 2018",
+      "title": "Self-Attention with Relative Position Representations",
+      "true_year": 2018,
+      "given_year": 2018,
+      "year_offset": 0,
+      "title_type": "medium",
+      "expected_ids": [
+        "1803.02155"
+      ],
+      "best_ids": [
+        "1803.02155"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1803.02155",
+          "title": "Self-Attention with Relative Position Representations",
+          "year": 2018,
+          "primary_category": "cs.CL"
+        }
+      ],
+      "comment": null
+    },
+    {
+      "id": "y07_no_year",
+      "paper_group": "y07",
+      "variant": "no_year",
+      "is_control": true,
+      "query": "find me the paper \"Self-Attention with Relative Position Representations\"",
+      "title": "Self-Attention with Relative Position Representations",
+      "true_year": 2018,
+      "given_year": null,
+      "year_offset": null,
+      "title_type": "medium",
+      "expected_ids": [
+        "1803.02155"
+      ],
+      "best_ids": [
+        "1803.02155"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1803.02155",
+          "title": "Self-Attention with Relative Position Representations",
+          "year": 2018,
+          "primary_category": "cs.CL"
+        }
+      ],
+      "comment": null
+    },
+    {
+      "id": "y07_plus1",
+      "paper_group": "y07",
+      "variant": "plus1",
+      "is_control": false,
+      "query": "find me the paper \"Self-Attention with Relative Position Representations\" from 2019",
+      "title": "Self-Attention with Relative Position Representations",
+      "true_year": 2018,
+      "given_year": 2019,
+      "year_offset": 1,
+      "title_type": "medium",
+      "expected_ids": [
+        "1803.02155"
+      ],
+      "best_ids": [
+        "1803.02155"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1803.02155",
+          "title": "Self-Attention with Relative Position Representations",
+          "year": 2018,
+          "primary_category": "cs.CL"
+        }
+      ],
+      "comment": null
+    },
+    {
+      "id": "y07_minus1",
+      "paper_group": "y07",
+      "variant": "minus1",
+      "is_control": false,
+      "query": "find me the paper \"Self-Attention with Relative Position Representations\" from 2017",
+      "title": "Self-Attention with Relative Position Representations",
+      "true_year": 2018,
+      "given_year": 2017,
+      "year_offset": -1,
+      "title_type": "medium",
+      "expected_ids": [
+        "1803.02155"
+      ],
+      "best_ids": [
+        "1803.02155"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1803.02155",
+          "title": "Self-Attention with Relative Position Representations",
+          "year": 2018,
+          "primary_category": "cs.CL"
+        }
+      ],
+      "comment": null
+    },
+    {
+      "id": "y08_correct",
+      "paper_group": "y08",
+      "variant": "correct",
+      "is_control": true,
+      "query": "find me the paper \"Stand-Alone Self-Attention in Vision Models\" from 2019",
+      "title": "Stand-Alone Self-Attention in Vision Models",
+      "true_year": 2019,
+      "given_year": 2019,
+      "year_offset": 0,
+      "title_type": "specific",
+      "expected_ids": [
+        "1906.05909"
+      ],
+      "best_ids": [
+        "1906.05909"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1906.05909",
+          "title": "Stand-Alone Self-Attention in Vision Models",
+          "year": 2019,
+          "primary_category": "cs.CV"
+        }
+      ],
+      "comment": null
+    },
+    {
+      "id": "y08_no_year",
+      "paper_group": "y08",
+      "variant": "no_year",
+      "is_control": true,
+      "query": "find me the paper \"Stand-Alone Self-Attention in Vision Models\"",
+      "title": "Stand-Alone Self-Attention in Vision Models",
+      "true_year": 2019,
+      "given_year": null,
+      "year_offset": null,
+      "title_type": "specific",
+      "expected_ids": [
+        "1906.05909"
+      ],
+      "best_ids": [
+        "1906.05909"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1906.05909",
+          "title": "Stand-Alone Self-Attention in Vision Models",
+          "year": 2019,
+          "primary_category": "cs.CV"
+        }
+      ],
+      "comment": null
+    },
+    {
+      "id": "y08_plus1",
+      "paper_group": "y08",
+      "variant": "plus1",
+      "is_control": false,
+      "query": "find me the paper \"Stand-Alone Self-Attention in Vision Models\" from 2020",
+      "title": "Stand-Alone Self-Attention in Vision Models",
+      "true_year": 2019,
+      "given_year": 2020,
+      "year_offset": 1,
+      "title_type": "specific",
+      "expected_ids": [
+        "1906.05909"
+      ],
+      "best_ids": [
+        "1906.05909"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1906.05909",
+          "title": "Stand-Alone Self-Attention in Vision Models",
+          "year": 2019,
+          "primary_category": "cs.CV"
+        }
+      ],
+      "comment": null
+    },
+    {
+      "id": "y08_minus1",
+      "paper_group": "y08",
+      "variant": "minus1",
+      "is_control": false,
+      "query": "find me the paper \"Stand-Alone Self-Attention in Vision Models\" from 2018",
+      "title": "Stand-Alone Self-Attention in Vision Models",
+      "true_year": 2019,
+      "given_year": 2018,
+      "year_offset": -1,
+      "title_type": "specific",
+      "expected_ids": [
+        "1906.05909"
+      ],
+      "best_ids": [
+        "1906.05909"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "1906.05909",
+          "title": "Stand-Alone Self-Attention in Vision Models",
+          "year": 2019,
+          "primary_category": "cs.CV"
+        }
+      ],
+      "comment": null
+    },
+    {
+      "id": "y09_correct",
+      "paper_group": "y09",
+      "variant": "correct",
+      "is_control": true,
+      "query": "find me the paper \"Zero-Shot Text-to-Image Generation\" from 2021",
+      "title": "Zero-Shot Text-to-Image Generation",
+      "true_year": 2021,
+      "given_year": 2021,
+      "year_offset": 0,
+      "title_type": "generic",
+      "expected_ids": [
+        "2102.12092"
+      ],
+      "best_ids": [
+        "2102.12092"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "2102.12092",
+          "title": "Zero-Shot Text-to-Image Generation",
+          "year": 2021,
+          "primary_category": "cs.CV"
+        }
+      ],
+      "comment": "Generic title: 18 other papers score at or above 0.7 against it with no year filter."
+    },
+    {
+      "id": "y09_no_year",
+      "paper_group": "y09",
+      "variant": "no_year",
+      "is_control": true,
+      "query": "find me the paper \"Zero-Shot Text-to-Image Generation\"",
+      "title": "Zero-Shot Text-to-Image Generation",
+      "true_year": 2021,
+      "given_year": null,
+      "year_offset": null,
+      "title_type": "generic",
+      "expected_ids": [
+        "2102.12092"
+      ],
+      "best_ids": [
+        "2102.12092"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "2102.12092",
+          "title": "Zero-Shot Text-to-Image Generation",
+          "year": 2021,
+          "primary_category": "cs.CV"
+        }
+      ],
+      "comment": "Generic title: 18 other papers score at or above 0.7 against it with no year filter."
+    },
+    {
+      "id": "y09_plus1",
+      "paper_group": "y09",
+      "variant": "plus1",
+      "is_control": false,
+      "query": "find me the paper \"Zero-Shot Text-to-Image Generation\" from 2022",
+      "title": "Zero-Shot Text-to-Image Generation",
+      "true_year": 2021,
+      "given_year": 2022,
+      "year_offset": 1,
+      "title_type": "generic",
+      "expected_ids": [
+        "2102.12092"
+      ],
+      "best_ids": [
+        "2102.12092"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "2102.12092",
+          "title": "Zero-Shot Text-to-Image Generation",
+          "year": 2021,
+          "primary_category": "cs.CV"
+        }
+      ],
+      "comment": "Generic title: 18 other papers score at or above 0.7 against it with no year filter."
+    },
+    {
+      "id": "y09_minus1",
+      "paper_group": "y09",
+      "variant": "minus1",
+      "is_control": false,
+      "query": "find me the paper \"Zero-Shot Text-to-Image Generation\" from 2020",
+      "title": "Zero-Shot Text-to-Image Generation",
+      "true_year": 2021,
+      "given_year": 2020,
+      "year_offset": -1,
+      "title_type": "generic",
+      "expected_ids": [
+        "2102.12092"
+      ],
+      "best_ids": [
+        "2102.12092"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "2102.12092",
+          "title": "Zero-Shot Text-to-Image Generation",
+          "year": 2021,
+          "primary_category": "cs.CV"
+        }
+      ],
+      "comment": "Generic title: 18 other papers score at or above 0.7 against it with no year filter."
+    },
+    {
+      "id": "y10_correct",
+      "paper_group": "y10",
+      "variant": "correct",
+      "is_control": true,
+      "query": "find me the paper \"Robust Speech Recognition via Large-Scale Weak Supervision\" from 2022",
+      "title": "Robust Speech Recognition via Large-Scale Weak Supervision",
+      "true_year": 2022,
+      "given_year": 2022,
+      "year_offset": 0,
+      "title_type": "specific",
+      "expected_ids": [
+        "2212.04356"
+      ],
+      "best_ids": [
+        "2212.04356"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "2212.04356",
+          "title": "Robust Speech Recognition via Large-Scale Weak Supervision",
+          "year": 2022,
+          "primary_category": "eess.AS"
+        }
+      ],
+      "comment": null
+    },
+    {
+      "id": "y10_no_year",
+      "paper_group": "y10",
+      "variant": "no_year",
+      "is_control": true,
+      "query": "find me the paper \"Robust Speech Recognition via Large-Scale Weak Supervision\"",
+      "title": "Robust Speech Recognition via Large-Scale Weak Supervision",
+      "true_year": 2022,
+      "given_year": null,
+      "year_offset": null,
+      "title_type": "specific",
+      "expected_ids": [
+        "2212.04356"
+      ],
+      "best_ids": [
+        "2212.04356"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "2212.04356",
+          "title": "Robust Speech Recognition via Large-Scale Weak Supervision",
+          "year": 2022,
+          "primary_category": "eess.AS"
+        }
+      ],
+      "comment": null
+    },
+    {
+      "id": "y10_plus1",
+      "paper_group": "y10",
+      "variant": "plus1",
+      "is_control": false,
+      "query": "find me the paper \"Robust Speech Recognition via Large-Scale Weak Supervision\" from 2023",
+      "title": "Robust Speech Recognition via Large-Scale Weak Supervision",
+      "true_year": 2022,
+      "given_year": 2023,
+      "year_offset": 1,
+      "title_type": "specific",
+      "expected_ids": [
+        "2212.04356"
+      ],
+      "best_ids": [
+        "2212.04356"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "2212.04356",
+          "title": "Robust Speech Recognition via Large-Scale Weak Supervision",
+          "year": 2022,
+          "primary_category": "eess.AS"
+        }
+      ],
+      "comment": null
+    },
+    {
+      "id": "y10_minus1",
+      "paper_group": "y10",
+      "variant": "minus1",
+      "is_control": false,
+      "query": "find me the paper \"Robust Speech Recognition via Large-Scale Weak Supervision\" from 2021",
+      "title": "Robust Speech Recognition via Large-Scale Weak Supervision",
+      "true_year": 2022,
+      "given_year": 2021,
+      "year_offset": -1,
+      "title_type": "specific",
+      "expected_ids": [
+        "2212.04356"
+      ],
+      "best_ids": [
+        "2212.04356"
+      ],
+      "expected_papers": [
+        {
+          "arxiv_id": "2212.04356",
+          "title": "Robust Speech Recognition via Large-Scale Weak Supervision",
+          "year": 2022,
+          "primary_category": "eess.AS"
+        }
+      ],
+      "comment": null
+    }
+  ]
+}
