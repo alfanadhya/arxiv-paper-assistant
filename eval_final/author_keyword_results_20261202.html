@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Author + keyword questions: agent route results</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --fg: #1d1d1f; --muted: #5f6368; --border: #e3e3df;
+    --accent: #2563eb; --good: #15803d; --good-bg: #e8f5ec; --warn: #b45309; --warn-bg: #fdf3e3;
+    --bad: #b91c1c; --bad-bg: #fbeaea; --code-bg: #f0f0ec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141416; --surface: #1d1d20; --fg: #ececee; --muted: #a0a0a8; --border: #313136;
+      --accent: #7aa7ff; --good: #5fd08a; --good-bg: #1b2e22; --warn: #f0b45a; --warn-bg: #33281a;
+      --bad: #f28b8b; --bad-bg: #3a1f1f; --code-bg: #26262a;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141416; --surface: #1d1d20; --fg: #ececee; --muted: #a0a0a8; --border: #313136;
+    --accent: #7aa7ff; --good: #5fd08a; --good-bg: #1b2e22; --warn: #f0b45a; --warn-bg: #33281a;
+    --bad: #f28b8b; --bad-bg: #3a1f1f; --code-bg: #26262a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { font-size: 28px; line-height: 1.2; margin: 0 0 6px; }
+  header p { margin: 0; color: var(--muted); }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h2 .num { color: var(--accent); margin-right: 8px; }
+  p { margin: 10px 0; }
+  code { font: 13px ui-monospace, SFMono-Regular, Consolas, monospace; background: var(--code-bg);
+         padding: 1px 5px; border-radius: 4px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 24px; }
+  .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .kpi .value { font-size: 26px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .kpi .label { color: var(--muted); font-size: 13px; line-height: 1.4; }
+  .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+  td.n { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-weight: 600; font-size: 13px; }
+  .good { color: var(--good); background: var(--good-bg); }
+  .warn { color: var(--warn); background: var(--warn-bg); }
+  .bad  { color: var(--bad);  background: var(--bad-bg); }
+  .note { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--warn);
+          border-radius: 8px; padding: 10px 14px; margin: 14px 0; }
+  ul { padding-left: 20px; margin: 8px 0; }
+  li { margin: 6px 0; }
+  .muted { color: var(--muted); }
+  footer { margin-top: 48px; color: var(--muted); font-size: 13px; }
+
+  ol.papers { margin: 0; padding-left: 18px; font-size: 13px; }
+  ol.papers li { margin: 2px 0; }
+  details { margin: 12px 0; }
+  summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+  .split { display: inline-block; min-width: 4.5em; }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; margin: 14px 0; }
+  .card h3 { margin: 0 0 6px; font-size: 16px; }
+  .card h4 { margin: 6px 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .card ul { font-size: 14px; }
+  .query { font-size: 16px; font-style: italic; margin: 4px 0 8px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 700px) { .cols { grid-template-columns: 1fr; } }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Author + keyword questions: agent route results</h1>
+  <p>Can the app find a named author's papers on a topic when a user simply asks for them?
+  12 questions, run on 2 December 2026.</p>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><div class="value">12</div><div class="label">test questions run (6 authors × 2), with 22 expected papers between them</div></div>
+  <div class="kpi"><div class="value">14/22</div><div class="label">expected papers shown, over all 12 questions</div></div>
+  <div class="kpi"><div class="value">11/16</div><div class="label">best papers shown, over all 12 questions</div></div>
+  <div class="kpi"><div class="value">14/14</div><div class="label">papers shown that were correct</div></div>
+  <div class="kpi"><div class="value">10/12</div><div class="label">questions with at least one correct paper</div></div>
+  <div class="kpi"><div class="value">2/12</div><div class="label">questions answered with nothing, though the right papers ranked 1st and 2nd</div></div>
+</div>
+
+<h2><span class="num">1</span>The ground truth</h2>
+<p>Twelve questions, two for each of six authors: Tomas Mikolov, Ashish Vaswani, Diederik Kingma, Andrej Karpathy,
+Alec Radford and Geoffrey Hinton. Each asks for that author's papers on a keyword, written the way a user would
+type it, e.g. “find me a paper by kingma about the ELBO”.</p>
+<ul>
+  <li><strong>Expected papers:</strong> every paper by the author in the database that fits the question. The
+  author's full list of papers was searched for the keyword, and each match was checked by hand against the
+  title and abstract. 22 expected papers in all.</li>
+  <li><strong>Best papers:</strong> the expected papers that answer the question most directly. When a question
+  has one answer, it is also the best one. 16 best papers in all.</li>
+  <li>Every arXiv ID is in the app's paper database (1,104,538 papers on the Qdrant server).</li>
+</ul>
+<p class="muted">Files: <code>author_keyword_questions.json</code> (questions and answers),
+<code>author_keyword_questions_README.md</code> (field reference),
+<code>author_keyword_agent_protocol.md</code> (how to run and analyse the test).</p>
+
+<h2><span class="num">2</span>How the test ran</h2>
+<p>Each question was sent to the app as a new chat, typed as is, with no <code>search=</code> or <code>title=</code>
+prefix. That sends it down the <strong>agent route</strong>, where the model decides what to search for and
+sets the author filter itself. Every message passes through the same steps:</p>
+<ol>
+  <li><strong>Search:</strong> the database is searched for the agent's query, limited to the author.</li>
+  <li><strong>Rerank:</strong> a reranker model scores each hit against the query, from 0 to 1.</li>
+  <li><strong>Cutoff:</strong> hits scoring below 0.7 are dropped.</li>
+  <li><strong>Slots:</strong> at most 5 of the rest are sent to the language model (qwen3:4b).</li>
+  <li><strong>Answer:</strong> the model cites the papers it chooses. Those are the papers the user sees.</li>
+</ol>
+
+<h2><span class="num">3</span>Results for each question</h2>
+<div class="table-wrap"><table>
+<tr><th>ID</th><th>Author</th><th>Question as typed</th><th>Expected shown</th><th>Best shown</th><th>Result</th><th>Why papers were missed</th></tr>
+<tr><td class='n'>q1a</td><td>Tomas Mikolov</td><td>“find me the mikolov paper where word vectors use subword info, like character n-grams”</td><td class='n'>1/1</td><td class='n'>1/1</td><td><span class="pill good">All found</span></td><td><span class=muted>–</span></td></tr><tr><td class='n'>q1b</td><td>Tomas Mikolov</td><td>“any papers by tomas mikolov on mapping word embeddings from one language to another for translation?”</td><td class='n'>0/2</td><td class='n'>0/2</td><td><span class="pill bad">Nothing shown</span></td><td>2 below the cutoff (0.55, 0.15 short; 0.38, 0.32 short)</td></tr><tr><td class='n'>q2a</td><td>Ashish Vaswani</td><td>“vaswani paper about relative position representations in self-attention”</td><td class='n'>1/2</td><td class='n'>1/1</td><td><span class="pill good">Best found</span></td><td>1 not cited by the LLM</td></tr><tr><td class='n'>q2b</td><td>Ashish Vaswani</td><td>“show me Ashish Vaswani&#x27;s work on replacing convolutions with self-attention for image recognition”</td><td class='n'>3/4</td><td class='n'>1/2</td><td><span class="pill warn">Partly found</span></td><td>1 outside the 5 slots</td></tr><tr><td class='n'>q3a</td><td>Diederik P. Kingma</td><td>“find me a paper by kingma about the ELBO”</td><td class='n'>1/3</td><td class='n'>1/1</td><td><span class="pill good">Best found</span></td><td>2 below the cutoff (0.00, 0.70 short; 0.00, 0.70 short)</td></tr><tr><td class='n'>q3b</td><td>Diederik P. Kingma</td><td>“kingma semi supervised learning with deep generative models / VAEs”</td><td class='n'>1/1</td><td class='n'>1/1</td><td><span class="pill good">All found</span></td><td><span class=muted>–</span></td></tr><tr><td class='n'>q4a</td><td>Andrej Karpathy</td><td>“karpathy paper on dense captioning, describing regions of an image”</td><td class='n'>1/1</td><td class='n'>1/1</td><td><span class="pill good">All found</span></td><td><span class=muted>–</span></td></tr><tr><td class='n'>q4b</td><td>Andrej Karpathy</td><td>“find papers by andrej karpathy on matching images with sentences”</td><td class='n'>0/2</td><td class='n'>0/2</td><td><span class="pill bad">Nothing shown</span></td><td>2 below the cutoff (0.13, 0.57 short; 0.10, 0.60 short)</td></tr><tr><td class='n'>q5a</td><td>Alec Radford</td><td>“alec radford paper on speech recognition trained on a huge amount of audio from the internet”</td><td class='n'>1/1</td><td class='n'>1/1</td><td><span class="pill good">All found</span></td><td><span class=muted>–</span></td></tr><tr><td class='n'>q5b</td><td>Alec Radford</td><td>“find me radford&#x27;s paper about generating images from text”</td><td class='n'>1/1</td><td class='n'>1/1</td><td><span class="pill good">All found</span></td><td><span class=muted>–</span></td></tr><tr><td class='n'>q6a</td><td>Geoffrey Hinton</td><td>“hinton papers using capsule networks to detect adversarial images”</td><td class='n'>3/3</td><td class='n'>2/2</td><td><span class="pill good">All found</span></td><td><span class=muted>–</span></td></tr><tr><td class='n'>q6b</td><td>Geoffrey Hinton</td><td>“geoffrey hinton capsules for 3d point clouds”</td><td class='n'>1/1</td><td class='n'>1/1</td><td><span class="pill good">All found</span></td><td><span class=muted>–</span></td></tr>
+</table></div>
+<p>Questions fully answered: 7/12 for expected papers, 9/12 for best papers.
+All 12 questions took the agent route, every agent search used the right author filter, and none crashed.</p>
+
+<h2><span class="num">4</span>Where the missed papers were lost</h2>
+<p>Search found <strong>every</strong> expected paper. All the losses came later:</p>
+<div class="table-wrap"><table>
+<tr><th>Step</th><th>Expected papers still in</th><th>Best papers still in</th><th>Questions that lost papers at this step</th></tr>
+<tr><td>Found by search</td><td class='n'>22/22</td><td class='n'>16/16</td><td><span class=muted>none</span></td></tr><tr><td>Reranked</td><td class='n'>22/22</td><td class='n'>16/16</td><td><span class=muted>none</span></td></tr><tr><td>Sent to the LLM</td><td class='n'>15/22</td><td class='n'>11/16</td><td>q1b, q2b, q3a, q4b</td></tr><tr><td>Shown to the user</td><td class='n'>14/22</td><td class='n'>11/16</td><td>q2a</td></tr>
+</table></div>
+<p></p>
+<div class="table-wrap"><table>
+<tr><th>Why a paper was missed</th><th>Papers</th><th>Of them best</th><th>Questions affected</th><th>Which questions and papers</th></tr>
+<tr><td>Not found by search</td><td class='n'>0</td><td class='n'>0</td><td class='n'>0</td><td class='muted'>–</td></tr><tr><td>Reranker score below the 0.7 cutoff</td><td class='n'>6</td><td class='n'>4</td><td class='n'>3: q1b, q3a, q4b</td><td><strong>q1b</strong>: 1309.4168 (score 0.55, 0.15 below 0.7), 1804.07745 (score 0.38, 0.32 below 0.7) <span class='pill bad'>nothing shown</span><br><strong>q3a</strong>: 1312.6114 (score 0.00, 0.70 below 0.7), 2107.00630 (score 0.00, 0.70 below 0.7)<br><strong>q4b</strong>: 1406.5679 (score 0.13, 0.57 below 0.7), 1412.2306 (score 0.10, 0.60 below 0.7) <span class='pill bad'>nothing shown</span></td></tr><tr><td>Above the cutoff, but outside the 5 papers sent</td><td class='n'>1</td><td class='n'>1</td><td class='n'>1: q2b</td><td><strong>q2b</strong>: 2103.12731 (score 0.84, 0.14 above 0.7)</td></tr><tr><td>Sent to the model, not cited</td><td class='n'>1</td><td class='n'>0</td><td class='n'>1: q2a</td><td><strong>q2a</strong>: 1809.04281</td></tr>
+</table></div>
+<div class="note"><strong>The cutoff is the main problem.</strong> 6 of the
+8 missed papers were removed by the 0.7 cutoff, in
+3 of the 12 questions. In 2 of those questions
+(q1b, q4b) it removed every correct paper, so the user got no answer at all, although search and the
+reranker had ranked those papers 1st and 2nd. When the agent has already narrowed the search to one author, the pool is small
+and on target; a low reranker score there says more about how the question was worded than about the paper.</div>
+
+<h2><span class="num">5</span>Examples</h2>
+
+<div class="card">
+  <h3>Everything found <span class="muted">· q6a</span></h3>
+  <p class="query">“hinton papers using capsule networks to detect adversarial images”</p>
+  <p><span class="muted">Agent searched:</span> <code>capsule networks adversarial images</code> by <code>Hinton</code></p>
+  <div class="cols">
+    <div><h4>Shown</h4><ul><li><a href="https://arxiv.org/abs/1811.06969">1811.06969</a> DARCCC: Detecting Adversaries by Reconstruction from Class Conditional Capsules <span class='pill good'>best</span></li><li><a href="https://arxiv.org/abs/1907.02957">1907.02957</a> Detecting and Diagnosing Adversarial Images with Class-Conditional Capsule Reconstructions <span class='pill good'>best</span></li><li><a href="https://arxiv.org/abs/2002.07405">2002.07405</a> Deflecting Adversarial Attacks <span class='pill good'>expected</span></li></ul></div>
+    <div><h4>Missed</h4><ul><li class='muted'>None</li></ul></div>
+  </div>
+  <p>Search put the three correct papers at ranks 1–3, the reranker kept them there, and the model showed all three.</p>
+</div>
+<div class="card">
+  <h3>Right papers found, then thrown away <span class="muted">· q4b</span></h3>
+  <p class="query">“find papers by andrej karpathy on matching images with sentences”</p>
+  <p><span class="muted">Agent searched:</span> <code>matching images with sentences</code> by <code>Andrej Karpathy</code></p>
+  <div class="cols">
+    <div><h4>Shown</h4><ul><li class='muted'>Nothing shown: “No sufficiently relevant papers were returned”.</li></ul></div>
+    <div><h4>Missed</h4><ul><li><a href="https://arxiv.org/abs/1406.5679">1406.5679</a> Deep Fragment Embeddings for Bidirectional Image Sentence Mapping <span class='pill warn'>best</span><br><span class='muted'>Cutoff: reranker score 0.13, below 0.7</span></li><li><a href="https://arxiv.org/abs/1412.2306">1412.2306</a> Deep Visual-Semantic Alignments for Generating Image Descriptions <span class='pill warn'>best</span><br><span class='muted'>Cutoff: reranker score 0.10, below 0.7</span></li></ul></div>
+  </div>
+  <p>Search and the reranker both put the two correct papers first and second. Their reranker scores were low, though (0.13 and 0.10), so the 0.7 cutoff removed them and the user was told nothing relevant was found. The reranker scores the query text against each abstract without knowing the author filter has already narrowed the pool; a loosely worded query gets a low score even when the paper is right.</p>
+</div>
+<div class="card">
+  <h3>Same failure, different author <span class="muted">· q1b</span></h3>
+  <p class="query">“any papers by tomas mikolov on mapping word embeddings from one language to another for translation?”</p>
+  <p><span class="muted">Agent searched:</span> <code>mapping word embeddings from one language to another for translation</code> by <code>Tomas Mikolov</code></p>
+  <div class="cols">
+    <div><h4>Shown</h4><ul><li class='muted'>Nothing shown: “No sufficiently relevant papers were returned”.</li></ul></div>
+    <div><h4>Missed</h4><ul><li><a href="https://arxiv.org/abs/1309.4168">1309.4168</a> Exploiting Similarities among Languages for Machine Translation <span class='pill warn'>best</span><br><span class='muted'>Cutoff: reranker score 0.55, below 0.7</span></li><li><a href="https://arxiv.org/abs/1804.07745">1804.07745</a> Loss in Translation: Learning Bilingual Word Mapping with a Retrieval Criterion <span class='pill warn'>best</span><br><span class='muted'>Cutoff: reranker score 0.38, below 0.7</span></li></ul></div>
+  </div>
+  <p>Mikolov&#x27;s two papers on mapping word vectors between languages were the top 2 hits and the top 2 after reranking, but scored 0.55 and 0.38, below the cutoff. Nothing was shown.</p>
+</div>
+<div class="card">
+  <h3>A best answer lost to the slot limit <span class="muted">· q2b</span></h3>
+  <p class="query">“show me Ashish Vaswani&#x27;s work on replacing convolutions with self-attention for image recognition”</p>
+  <p><span class="muted">Agent searched:</span> <code>self-attention image recognition</code> by <code>Ashish Vaswani</code></p>
+  <div class="cols">
+    <div><h4>Shown</h4><ul><li><a href="https://arxiv.org/abs/1906.05909">1906.05909</a> Stand-Alone Self-Attention in Vision Models <span class='pill good'>best</span></li><li><a href="https://arxiv.org/abs/1904.09925">1904.09925</a> Attention Augmented Convolutional Networks <span class='pill good'>expected</span></li><li><a href="https://arxiv.org/abs/2101.11605">2101.11605</a> Bottleneck Transformers for Visual Recognition <span class='pill good'>expected</span></li></ul></div>
+    <div><h4>Missed</h4><ul><li><a href="https://arxiv.org/abs/2103.12731">2103.12731</a> Scaling Local Self-Attention for Parameter Efficient Visual Backbones <span class='pill warn'>best</span><br><span class='muted'>Slots: score 0.84 (above the cutoff), but ranked 6th; only 5 are sent</span></li></ul></div>
+  </div>
+  <p>HaloNets scored 0.84, well above the cutoff, but ranked 6th after reranking. The model is sent at most 5 papers per search, so it never saw it.</p>
+</div>
+<div class="card">
+  <h3>Keyword not in the abstract <span class="muted">· q3a</span></h3>
+  <p class="query">“find me a paper by kingma about the ELBO”</p>
+  <p><span class="muted">Agent searched:</span> <code>ELBO</code> by <code>Kingma</code></p>
+  <div class="cols">
+    <div><h4>Shown</h4><ul><li><a href="https://arxiv.org/abs/2303.00848">2303.00848</a> Understanding Diffusion Objectives as the ELBO with Simple Data Augmentation <span class='pill good'>best</span></li></ul></div>
+    <div><h4>Missed</h4><ul><li><a href="https://arxiv.org/abs/1312.6114">1312.6114</a> Auto-Encoding Variational Bayes<br><span class='muted'>Cutoff: reranker score 0.00, below 0.7</span></li><li><a href="https://arxiv.org/abs/2107.00630">2107.00630</a> Variational Diffusion Models<br><span class='muted'>Cutoff: reranker score 0.00, below 0.7</span></li></ul></div>
+  </div>
+  <p>The paper with ELBO in its title was found and shown. The two other expected papers are built on the same bound but call it the “variational lower bound”, and the reranker scored them near 0.</p>
+</div>
+
+<h2><span class="num">6</span>Possible improvements</h2>
+<p class="muted">Ideas only, none tested yet.</p>
+<ul>
+  <li><strong>Relative cutoff:</strong> compare each score with the query's best score, not a fixed 0.7.</li>
+  <li><strong>Gap detection:</strong> cut the ranked list at its biggest drop in score.</li>
+  <li><strong>Author-filter rule:</strong> when an author is named, always send the top few papers.</li>
+  <li><strong>Density-aware cutoff:</strong> be stricter in crowded topics, looser in sparse ones or small pools.</li>
+  <li><strong>Clustering the candidates (HDBSCAN):</strong> keep the group of papers around the best match.</li>
+  <li><strong>Query rewriting:</strong> have the agent use technical terms and expand acronyms (e.g. ELBO → evidence lower bound).</li>
+  <li><strong>More slots:</strong> send more than 5 papers when many score above the cutoff.</li>
+  <li><strong>Safety floor:</strong> keep a low minimum score, so a query with no relevant papers still returns nothing.</li>
+</ul>
+
+<h2><span class="num">7</span>Takeaways</h2>
+<ul>
+  <li><strong>The agent does its part well.</strong> It recognised the author in all 12 questions, set the filter,
+  and search found every expected paper.</li>
+  <li><strong>What it shows is right.</strong> All 14 papers shown were expected answers.</li>
+  <li><strong>The cutoff loses the most:</strong> 2 questions got no answer at all even though the right papers
+  ranked 1st and 2nd. A possible fix, not yet tested: when a search has an author filter, relax the cutoff or
+  always send the top 2–3 papers.</li>
+  <li><strong>The slot limit and the keyword wording cost less:</strong> one best paper lost to the 5-paper
+  limit, and two papers whose abstracts don't use the keyword the user typed.</li>
+  <li><strong>Small sample:</strong> 12 questions and 22 expected papers. Each percentage moves a lot with one
+  paper, and the language model's choices can vary between runs.</li>
+</ul>
+
+<footer>
+Run <code>20261202-1050_author_keyword_agent_qdrant_server_all12</code> · commit <code>a0b99d8</code> · model qwen3:4b · reranker cutoff 0.7 ·
+5 papers sent per search. Records: <code>eval/runs/20261202-1050_author_keyword_agent_qdrant_server_all12/records.jsonl</code>.
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,89 @@
+Run 20261202-1050_author_keyword_agent_qdrant_server_all12: 12 question(s), no mode key (agent route)
+Loading the embedding models and connecting to Qdrant (http://localhost:6333, 'sebun_bge768_hybrid_full')...
+Loading the reranker BAAI/bge-reranker-base on cuda...
+
+[1/12] q1a  22.93s  mode=agent  query: find me the mikolov paper where word vectors use subword info, like character n-grams
+  search: query='Mikolov character n-grams word vectors' authors=['Mikolov, T.'] years=None-None qdrant=30 sent_to_llm=1
+  shown: ['1607.04606']
+  expected shown 1/1, best shown 1/1, other shown []
+    1607.04606: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[2/12] q1b  19.9s  mode=agent  query: any papers by tomas mikolov on mapping word embeddings from one language to another for translation?
+  search: query='mapping word embeddings from one language to another for translation' authors=['Tomas Mikolov'] years=None-None qdrant=30 sent_to_llm=0
+  shown: []
+  expected shown 0/2, best shown 0/2, other shown []
+    1309.4168: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': None, 'llm_selected': None}
+    1804.07745: {'qdrant': 2, 'reranked': 2, 'sent_to_llm': None, 'llm_selected': None}
+  errors: ["No sufficiently relevant papers were returned from the database for this question. Try other wording or a more specific topic, or use *search=* for a plain ranked list. Searched for: 'mapping word embeddings from one language to another for translation' (author Tomas Mikolov)."] warnings: []
+
+[3/12] q2a  12.43s  mode=agent  query: vaswani paper about relative position representations in self-attention
+  search: query='relative position representations self-attention' authors=['Vaswani'] years=None-None qdrant=30 sent_to_llm=2
+  shown: ['1803.02155']
+  expected shown 1/2, best shown 1/1, other shown []
+    1803.02155: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+    1809.04281: {'qdrant': 2, 'reranked': 2, 'sent_to_llm': 2, 'llm_selected': None}
+
+[4/12] q2b  23.06s  mode=agent  query: show me Ashish Vaswani's work on replacing convolutions with self-attention for image recognition
+  search: query='self-attention image recognition' authors=['Ashish Vaswani'] years=None-None qdrant=30 sent_to_llm=5
+  shown: ['1906.05909', '1904.09925', '2101.11605']
+  expected shown 3/4, best shown 1/2, other shown []
+    1904.09925: {'qdrant': 2, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 2}
+    1906.05909: {'qdrant': 1, 'reranked': 3, 'sent_to_llm': 3, 'llm_selected': 1}
+    2101.11605: {'qdrant': 4, 'reranked': 4, 'sent_to_llm': 4, 'llm_selected': 3}
+    2103.12731: {'qdrant': 5, 'reranked': 6, 'sent_to_llm': None, 'llm_selected': None}
+
+[5/12] q3a  10.07s  mode=agent  query: find me a paper by kingma about the ELBO
+  search: query='ELBO' authors=['Kingma'] years=None-None qdrant=30 sent_to_llm=1
+  shown: ['2303.00848']
+  expected shown 1/3, best shown 1/1, other shown []
+    2303.00848: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+    1312.6114: {'qdrant': 30, 'reranked': 10, 'sent_to_llm': None, 'llm_selected': None}
+    2107.00630: {'qdrant': 20, 'reranked': 11, 'sent_to_llm': None, 'llm_selected': None}
+
+[6/12] q3b  13.33s  mode=agent  query: kingma semi supervised learning with deep generative models / VAEs
+  search: query='semi supervised learning variational autoencoders' authors=['Kingma'] years=None-None qdrant=30 sent_to_llm=3
+  shown: ['1406.5298']
+  expected shown 1/1, best shown 1/1, other shown []
+    1406.5298: {'qdrant': 1, 'reranked': 2, 'sent_to_llm': 2, 'llm_selected': 1}
+
+[7/12] q4a  18.99s  mode=agent  query: karpathy paper on dense captioning, describing regions of an image
+  search: query='dense captioning' authors=['Karpathy'] years=None-None qdrant=7 sent_to_llm=1
+  shown: ['1511.07571']
+  expected shown 1/1, best shown 1/1, other shown []
+    1511.07571: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[8/12] q4b  21.16s  mode=agent  query: find papers by andrej karpathy on matching images with sentences
+  search: query='matching images with sentences' authors=['Andrej Karpathy'] years=None-None qdrant=7 sent_to_llm=0
+  shown: []
+  expected shown 0/2, best shown 0/2, other shown []
+    1406.5679: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': None, 'llm_selected': None}
+    1412.2306: {'qdrant': 2, 'reranked': 2, 'sent_to_llm': None, 'llm_selected': None}
+  errors: ["No sufficiently relevant papers were returned from the database for this question. Try other wording or a more specific topic, or use *search=* for a plain ranked list. Searched for: 'matching images with sentences' (author Andrej Karpathy)."] warnings: []
+
+[9/12] q5a  14.71s  mode=agent  query: alec radford paper on speech recognition trained on a huge amount of audio from the internet
+  search: query='speech recognition trained on a huge amount of audio from the internet' authors=['Alec Radford'] years=None-None qdrant=24 sent_to_llm=1
+  shown: ['2212.04356']
+  expected shown 1/1, best shown 1/1, other shown []
+    2212.04356: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[10/12] q5b  24.67s  mode=agent  query: find me radford's paper about generating images from text
+  search: query='generating images from text' authors=['Radford'] years=None-None qdrant=30 sent_to_llm=1
+  shown: ['2102.12092']
+  expected shown 1/1, best shown 1/1, other shown []
+    2102.12092: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+[11/12] q6a  25.51s  mode=agent  query: hinton papers using capsule networks to detect adversarial images
+  search: query='capsule networks adversarial images' authors=['Hinton'] years=None-None qdrant=30 sent_to_llm=3
+  shown: ['1811.06969', '1907.02957', '2002.07405']
+  expected shown 3/3, best shown 2/2, other shown []
+    1811.06969: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+    1907.02957: {'qdrant': 2, 'reranked': 2, 'sent_to_llm': 2, 'llm_selected': 2}
+    2002.07405: {'qdrant': 4, 'reranked': 3, 'sent_to_llm': 3, 'llm_selected': 3}
+
+[12/12] q6b  26.24s  mode=agent  query: geoffrey hinton capsules for 3d point clouds
+  search: query='capsules for 3d point clouds' authors=['Geoffrey Hinton'] years=None-None qdrant=30 sent_to_llm=1
+  shown: ['2012.04718']
+  expected shown 1/1, best shown 1/1, other shown []
+    2012.04718: {'qdrant': 1, 'reranked': 1, 'sent_to_llm': 1, 'llm_selected': 1}
+
+Records: C:\Users\COM\Desktop\rag course proj\eval\runs\20261202-1050_author_keyword_agent_qdrant_server_all12\records.jsonl

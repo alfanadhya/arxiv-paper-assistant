@@ -157,6 +157,7 @@ Name the run folder and the git commit (from `system_version.json`). Add one lin
 | Run | Questions | Result |
 |---|---|---|
 | `20261202-1035_author_keyword_agent` (commit e727dcb, qwen3:4b) | q3a, q2b, q6a (3 of 12) | q6a: 3/3 expected shown. q3a: 1/3 expected; 1/1 best. q2b: 2/4 expected; 1/2 best, plus one other (1802.05751). |
+| `20261202-1050_author_keyword_agent_qdrant_server_all12` (commit a0b99d8, qwen3:4b) | all 12 | 14/22 expected and 11/16 best shown. Precision 14/14. q1b and q4b showed nothing: the right papers were Qdrant's and the reranker's top 2, but scored below the 0.7 cutoff. |
 
 From that run:
 - **Totals (3 questions):** 6/10 of all expected papers shown and 4/5 of best papers. Precision 6/7.

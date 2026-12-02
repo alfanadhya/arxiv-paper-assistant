@@ -49,6 +49,7 @@ def score(record: dict, q: dict) -> dict:
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("ids", nargs="*", help="question ids to run, e.g. q3a q2b (default: all)")
+    ap.add_argument("--tag", help="suffix for the run folder name, e.g. --tag qdrant_server_all12")
     args = ap.parse_args()
 
     questions = json.load(QUESTIONS.open(encoding="utf-8"))["questions"]
@@ -58,7 +59,7 @@ def main():
             raise SystemExit(f"Unknown question ids: {sorted(unknown)}")
         questions = [q for q in questions if q["id"] in args.ids]
 
-    run_id = f"{datetime.now():%Y%m%d-%H%M}_author_keyword_agent"
+    run_id = f"{datetime.now():%Y%m%d-%H%M}_author_keyword_agent" + (f"_{args.tag}" if args.tag else "")
     out = RUNS / run_id
     out.mkdir(parents=True, exist_ok=False)
     sys.stdout = Tee(out / "run_log.txt")
