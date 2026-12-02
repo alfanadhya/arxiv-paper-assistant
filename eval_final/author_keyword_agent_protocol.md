@@ -146,6 +146,23 @@ Look up the title of each `shown_other` paper in the record's `titles` field and
 
 Name the run folder and the git commit (from `system_version.json`). Add one line to §6 below for each run. Don't commit anything unless the user asks.
 
+### 4.7 Baselines: qwen3:4b alone and Sonnet 5.5 + search
+
+The same 12 messages, word for word, go to two baselines (one message at a time, no history):
+
+```bash
+python -X utf8 eval/run_llm_only.py --test 8                          # qwen3:4b, no retrieval (Ollama must be up)
+python -X utf8 eval/run_claude_agent.py messages --test 8              # list the messages for the Sonnet subagent
+python -X utf8 eval/run_claude_agent.py record --test 8 --run-id <YYYYMMDD-HHMM>_claude_sonnet_web_t8     --index <n> --answer-file <answer.json> --seconds <wall time>
+python -X utf8 eval/compare_baselines_new_tests.py                     # section in author_keyword_results_20261202.html
+```
+
+The Sonnet runs use the Claude Code subagent `arxiv-web-searcher` (web search and fetch on arxiv.org only), one fresh
+subagent per message. A baseline finds a paper when it writes its arXiv id (**correct ID**, the like-for-like measure)
+or, for qwen3:4b, its id or title (**correct title**). Every other id it wrote is looked up in Qdrant (needs Qdrant up;
+`--no-qdrant` skips it). The section goes between `<!-- baselines:start -->` and `<!-- baselines:end -->`, so rerunning
+replaces it. Sonnet ran through Claude Code, not the API: its settings can't be fixed and web results change over time.
+
 ## 5. Known limits
 
 - **20-author cap.** Qdrant stores only the first 20 authors of each paper, so an author filter can't find a paper where the author is listed after position 20 (e.g. Radford on GPT-3, 2005.14165). The questions avoid such papers; any new questions must too.
@@ -158,6 +175,8 @@ Name the run folder and the git commit (from `system_version.json`). Add one lin
 |---|---|---|
 | `20261202-1035_author_keyword_agent` (commit e727dcb, qwen3:4b) | q3a, q2b, q6a (3 of 12) | q6a: 3/3 expected shown. q3a: 1/3 expected; 1/1 best. q2b: 2/4 expected; 1/2 best, plus one other (1802.05751). |
 | `20261202-1050_author_keyword_agent_qdrant_server_all12` (commit a0b99d8, qwen3:4b) | all 12 | 14/22 expected and 11/16 best shown. Precision 14/14. q1b and q4b showed nothing: the right papers were Qdrant's and the reranker's top 2, but scored below the 0.7 cutoff. |
+| `20261202-1644_llm_only_t8` (qwen3:4b alone, no retrieval) | all 12 | Correct id: 1/22 expected, 0/16 best, 1/12 questions. Correct title: 2/22. 8 papers named, 6 of them with an id of another paper or not in our corpus. |
+| `20261202-1644_claude_sonnet_web_t8` (Sonnet 5.5 + arxiv.org search) | all 12 | Correct id: 17/22 expected, 15/16 best, 12/12 questions. 22 papers named, 17 expected; the other 5 are real papers that are not expected (e.g. q6b capsule point-cloud papers without Hinton). |
 
 From that run:
 - **Totals (3 questions):** 6/10 of all expected papers shown and 4/5 of best papers. Precision 6/7.

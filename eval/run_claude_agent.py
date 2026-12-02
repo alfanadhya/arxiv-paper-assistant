@@ -7,6 +7,9 @@ records the answers, scored with the same rules as eval/run_llm_only.py.
     python -X utf8 eval/run_claude_agent.py record --test 6 --run-id <id> --index 0 --answer-file a.json \
         [--seconds 41.2]
 
+Tests 8 (author + keyword) and 9 (wrong-year titles) work the same way: --test 8 / --test 9; their records are
+keyed by question id. Comparison: eval/compare_baselines_new_tests.py.
+
 Test 7 (input cleaning cases, eval/input_cleaning_evaluation/cases.csv):
     python -X utf8 eval/run_claude_agent.py cases                                # numbered queries
     python -X utf8 eval/run_claude_agent.py record7 --case 3 --answer-file a.json [--seconds 9.1]
@@ -27,7 +30,7 @@ from pathlib import Path
 
 EVAL = Path(__file__).resolve().parent
 sys.path.insert(0, str(EVAL))
-from run_llm_only import RUNS, TESTS, clean_id, git_commit, load_messages, parse_answer, target_ranks  # noqa: E402
+from run_llm_only import RUNS, TESTS, clean_id, git_commit, item_key, load_messages, parse_answer, target_ranks  # noqa: E402
 
 AGENT_FILE = EVAL.parent / ".claude" / "agents" / "arxiv-web-searcher.md"
 
@@ -52,8 +55,8 @@ def cmd_record(args):
             "git_commit": git_commit(), "started": datetime.now().isoformat(timespec="seconds")},
             indent=2, ensure_ascii=False), encoding="utf-8")
     records = out / "records.jsonl"
-    done = {json.loads(l)["target_id"] for l in records.open(encoding="utf-8") if l.strip()} if records.exists() else set()
-    if item["target_id"] in done:
+    done = {item_key(json.loads(l)) for l in records.open(encoding="utf-8") if l.strip()} if records.exists() else set()
+    if item_key(item) in done:
         print(f"[{args.index}] already recorded, skipped")
         return
     text = Path(args.answer_file).read_text(encoding="utf-8")
@@ -74,7 +77,7 @@ def cmd_record(args):
     with records.open("a", encoding="utf-8") as f:
         f.write(json.dumps(record, ensure_ascii=False) + "\n")
     r = record["target_rank"]
-    print(f"[{args.index}] {item['target_id']:<11} {len(result['llm_papers'])} paper(s); rank by id {r['by_id']}, "
+    print(f"[{args.index}] {item_key(item):<11} {len(result['llm_papers'])} paper(s); rank by id {r['by_id']}, "
           f"by title {r['by_title']}; searches {result['searches']}"
           + (f"; error: {result['errors'][0][:60]}" if result["errors"] else ""))
 

@@ -12,6 +12,10 @@ message_sent), so both systems got exactly the same input:
     --test 4   title= <title>                vs eval/runs/20261117_ground_truth_title_key
     --test 5   title + year= / author=       vs eval/runs/20261119_ground_truth_title_with_filter
     --test 6   abstract-based question       vs eval/runs/20261117_ground_truth_question
+    --test 8   author + keyword (12)          vs eval/runs/20261202-1050_author_keyword_agent_qdrant_server_all12
+    --test 9   wrong-year titles (40)         vs eval/runs/20261202-1509_wrong_year_agent_pm1
+Tests 8 and 9 read their messages from eval_final/*_questions.json (the same text the RAG run sent) and record
+one line per question, with target_rank.expected = {arXiv id: {by_id, by_title}} for every correct paper.
 
 The model settings are the RAG agent's: reasoning on, temperature AGENT_TEMPERATURE, seed AGENT_SEED, the app's
 num_ctx; the output cap is NUM_PREDICT (8,192, twice the agent's, see there). Its answer is held to a JSON schema
@@ -68,6 +72,15 @@ TESTS = {
     4: ("Titles, title= route", "20261117_ground_truth_title_key"),
     5: ("Titles plus one filter", "20261119_ground_truth_title_with_filter"),
     6: ("Abstract-based questions", "20261117_ground_truth_question"),
+    8: ("Author + keyword questions", "20261202-1050_author_keyword_agent_qdrant_server_all12"),
+    9: ("Wrong-year titles", "20261202-1509_wrong_year_agent_pm1"),
+}
+
+# Tests 8 and 9 come from a questions file (eval_final/), one record per question: a question can have several
+# correct papers (expected_ids / best_ids), and in test 9 the same paper is asked four times.
+QUESTION_FILES = {
+    8: ROOT / "eval_final" / "author_keyword_questions.json",
+    9: ROOT / "eval_final" / "wrong_year_title_questions.json",
 }
 
 SYSTEM_PROMPT = """You are a research assistant that helps people find arXiv papers.
@@ -147,9 +160,19 @@ def rank_by_author_year(lastnames: list[str], year: int | None, papers: list[dic
 
 
 def target_ranks(item: dict, papers: list[dict]) -> dict:
-    return {"by_id": rank_by_id(item["target_id"], papers),
-            "by_title": rank_by_title(item["target_title"], papers),
-            "by_author_year": rank_by_author_year(item.get("target_lastnames", []), item.get("target_year"), papers)}
+    ranks = {"by_id": rank_by_id(item["target_id"], papers),
+             "by_title": rank_by_title(item["target_title"], papers),
+             "by_author_year": rank_by_author_year(item.get("target_lastnames", []), item.get("target_year"), papers)}
+    if "expected_ids" in item:   # tests 8 and 9: every correct paper, matched by id and by title
+        titles = item["expected_titles"]
+        ranks["expected"] = {pid: {"by_id": rank_by_id(pid, papers), "by_title": rank_by_title(titles[pid], papers)}
+                             for pid in item["expected_ids"]}
+    return ranks
+
+
+def item_key(item: dict) -> str:
+    """What marks a message as done: the question id for tests 8-9 (a paper can be asked more than once)."""
+    return item.get("question_id") or item["target_id"]
 
 
 # Output cap: twice the agent's (AGENT_MAX_TOKENS, 4,096 on Ollama). With 4,096 the model spent the whole budget
@@ -228,7 +251,18 @@ def settings(app, system: str = SYSTEM_PROMPT) -> dict:
 
 def load_messages(test: int) -> list[dict]:
     """(target paper, message) pairs of one test, from the RAG run it is compared with."""
-    gt = {norm_id(p["arxiv_id"]): p for p in (json.loads(l) for l in GROUND_TRUTH.open(encoding="utf-8") if l.strip())}
+    if test in QUESTION_FILES:
+        items = []
+        for q in json.load(QUESTION_FILES[test].open(encoding="utf-8"))["questions"]:
+            titles = {p["arxiv_id"]: p["title"] for p in q["expected_papers"]}
+            first = q["best_ids"][0]
+            items.append({"question_id": q["id"], "target_id": first, "target_title": titles[first],
+                          "target_year": next(p["year"] for p in q["expected_papers"] if p["arxiv_id"] == first),
+                          "expected_ids": q["expected_ids"], "best_ids": q["best_ids"], "expected_titles": titles,
+                          "variant": q.get("variant"), "given_year": q.get("given_year"),
+                          "message_sent": q["query"]})
+        return items
+    gt ={norm_id(p["arxiv_id"]): p for p in (json.loads(l) for l in GROUND_TRUTH.open(encoding="utf-8") if l.strip())}
     rag_run = RUNS / TESTS[test][1] / "records.jsonl"
     items = []
     for line in rag_run.open(encoding="utf-8"):
@@ -261,8 +295,8 @@ def run_test(app, llm, test: int, args) -> Path:
             version_file.write_text(json.dumps(dict(settings(app, system), scope=args.scope, test=test, test_label=label, rag_run=rag_run),
                                                indent=2, ensure_ascii=False), encoding="utf-8")
         records = out / "records.jsonl"
-        done = {json.loads(l)["target_id"] for l in records.open(encoding="utf-8") if l.strip()} if records.exists() else set()
-        todo = [i for i in items if i["target_id"] not in done]
+        done = {item_key(json.loads(l)) for l in records.open(encoding="utf-8") if l.strip()} if records.exists() else set()
+        todo = [i for i in items if item_key(i) not in done]
         print(f"{len(done)} already done, {len(todo)} to run. Records: {records}\n")
         started = time.perf_counter()
         for n, item in enumerate(todo, start=1):
@@ -278,7 +312,7 @@ def run_test(app, llm, test: int, args) -> Path:
                 status += "; REFUSED"
             if result["errors"]:
                 status += f"; error: {result['errors'][0][:60]}"
-            print(f"[{n}/{len(todo)}] {item['target_id']:<11} {result['latency_s']:>6.1f}s  {status}")
+            print(f"[{n}/{len(todo)}] {item_key(item):<11} {result['latency_s']:>6.1f}s  {status}")
         print(f"\nDone in {time.perf_counter() - started:.0f}s. Records: {records}\n")
     finally:
         sys.stdout.file.close()
@@ -298,7 +332,7 @@ def load_app():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--test", required=True, help="1-6, or 'all'")
+    ap.add_argument("--test", required=True, help="1-6, 8 (author + keyword), 9 (wrong-year titles), or 'all'")
     ap.add_argument("--limit", type=int, help="only the first N messages")
     ap.add_argument("--only", nargs="*", help="only these arXiv ids")
     ap.add_argument("--run-id", help="continue this run folder (one test only)")

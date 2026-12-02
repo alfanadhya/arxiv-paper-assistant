@@ -80,6 +80,20 @@ Report:
 - **For each miss**, where it was lost (the "Why" column): a year filter that left out the true year, an open range instead of a single year, the candidate slots, the cutoff or the LLM.
 - **Route check:** every question should have taken the agent route, and none should have crashed.
 
+### Baselines: qwen3:4b alone and Sonnet 5.5 + search
+
+The same 40 messages go to two baselines, as for the author + keyword test:
+
+```bash
+python -X utf8 eval/run_llm_only.py --test 9
+python -X utf8 eval/run_claude_agent.py messages --test 9
+python -X utf8 eval/run_claude_agent.py record --test 9 --run-id <YYYYMMDD-HHMM>_claude_sonnet_web_t9     --index <n> --answer-file <answer.json> --seconds <wall time>
+python -X utf8 eval/report_wrong_year.py eval/runs/20261202-1509_wrong_year_agent_pm1 --compare     --out eval_final/wrong_year_results_20261202.html
+```
+
+`--compare` adds the section “RAG vs qwen3:4b vs Sonnet 5.5 + search” (newest `*_llm_only_t9` and
+`*_claude_sonnet_web_t9` run). A paper counts as found whatever year the baseline gave it.
+
 ## 4. Known limits
 
 - **The LLM is not deterministic across machines.** Temperature 0 and a fixed seed make a run repeatable on one setup, but a different GPU, Ollama version or quantization can change the agent's searches. Rerun a changed question before calling it a regression.
@@ -91,3 +105,5 @@ Report:
 | Run | Setup | Correct | No year | +1 | −1 |
 |---|---|---|---|---|---|
 | `20261202-1509_wrong_year_agent_pm1` (baseline) | qwen3:4b, RTX 5060 Ti | 10/10 | 9/10 | 10/10 | 9/10 |
+| `20261202-1648_llm_only_t9` | qwen3:4b alone, no retrieval: correct id (correct title) | 0/10 (4/10) | 0/10 (8/10) | 0/10 (4/10) | 0/10 (2/10) |
+| `20261202-1644_claude_sonnet_web_t9` | Sonnet 5.5 + arxiv.org search, correct id | 10/10 | 10/10 | 10/10 | 10/10 |

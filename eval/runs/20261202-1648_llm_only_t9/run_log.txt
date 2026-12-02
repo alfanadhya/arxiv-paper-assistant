@@ -1,0 +1,46 @@
+Run 20261202-1648_llm_only_t9: test 9 (Wrong-year titles), 40 messages, compared with 20261202-1509_wrong_year_agent_pm1
+0 already done, 40 to run. Records: C:\Users\COM\Documents\GitHub\arxiv-paper-assistant-new\arxiv-paper-assistant\eval\runs\20261202-1648_llm_only_t9\records.jsonl
+
+[1/40] y01_correct   19.3s  0 paper(s); target rank by id None, by title None, by author+year None
+[2/40] y01_no_year   19.8s  1 paper(s); target rank by id None, by title 1, by author+year None
+[3/40] y01_plus1     18.0s  0 paper(s); target rank by id None, by title None, by author+year None
+[4/40] y01_minus1    22.5s  0 paper(s); target rank by id None, by title None, by author+year None
+[5/40] y02_correct   10.0s  1 paper(s); target rank by id None, by title 1, by author+year None
+[6/40] y02_no_year   12.7s  1 paper(s); target rank by id None, by title 1, by author+year None
+[7/40] y02_plus1     17.1s  0 paper(s); target rank by id None, by title None, by author+year None
+[8/40] y02_minus1    23.6s  0 paper(s); target rank by id None, by title None, by author+year None
+[9/40] y03_correct   18.3s  0 paper(s); target rank by id None, by title None, by author+year None
+[10/40] y03_no_year    8.9s  1 paper(s); target rank by id None, by title 1, by author+year None
+[11/40] y03_plus1     24.4s  0 paper(s); target rank by id None, by title None, by author+year None
+[12/40] y03_minus1    14.9s  0 paper(s); target rank by id None, by title None, by author+year None
+[13/40] y04_correct   22.5s  0 paper(s); target rank by id None, by title None, by author+year None
+[14/40] y04_no_year   14.1s  1 paper(s); target rank by id None, by title 1, by author+year None
+[15/40] y04_plus1     26.3s  0 paper(s); target rank by id None, by title None, by author+year None
+[16/40] y04_minus1    14.7s  0 paper(s); target rank by id None, by title None, by author+year None
+[17/40] y05_correct   10.7s  1 paper(s); target rank by id None, by title 1, by author+year None
+[18/40] y05_no_year   14.2s  1 paper(s); target rank by id None, by title 1, by author+year None
+[19/40] y05_plus1     13.5s  1 paper(s); target rank by id None, by title 1, by author+year None
+[20/40] y05_minus1    12.4s  0 paper(s); target rank by id None, by title None, by author+year None
+[21/40] y06_correct   10.5s  1 paper(s); target rank by id None, by title 1, by author+year None
+[22/40] y06_no_year   10.5s  1 paper(s); target rank by id None, by title 1, by author+year None
+[23/40] y06_plus1     26.2s  1 paper(s); target rank by id None, by title 1, by author+year None
+[24/40] y06_minus1    12.4s  1 paper(s); target rank by id None, by title 1, by author+year None
+[25/40] y07_correct   29.4s  1 paper(s); target rank by id None, by title 1, by author+year None
+[26/40] y07_no_year   11.2s  1 paper(s); target rank by id None, by title 1, by author+year None
+[27/40] y07_plus1     23.5s  0 paper(s); target rank by id None, by title None, by author+year None
+[28/40] y07_minus1    16.6s  0 paper(s); target rank by id None, by title None, by author+year None
+[29/40] y08_correct   12.0s  0 paper(s); target rank by id None, by title None, by author+year None
+[30/40] y08_no_year    8.1s  0 paper(s); target rank by id None, by title None, by author+year None
+[31/40] y08_plus1     11.8s  0 paper(s); target rank by id None, by title None, by author+year None
+[32/40] y08_minus1    11.0s  0 paper(s); target rank by id None, by title None, by author+year None
+[33/40] y09_correct   19.7s  0 paper(s); target rank by id None, by title None, by author+year None
+[34/40] y09_no_year   23.2s  0 paper(s); target rank by id None, by title None, by author+year None
+[35/40] y09_plus1     11.9s  1 paper(s); target rank by id None, by title 1, by author+year None
+[36/40] y09_minus1    16.9s  0 paper(s); target rank by id None, by title None, by author+year None
+[37/40] y10_correct   14.5s  0 paper(s); target rank by id None, by title None, by author+year None
+[38/40] y10_no_year    8.1s  1 paper(s); target rank by id None, by title 1, by author+year None
+[39/40] y10_plus1     20.8s  1 paper(s); target rank by id None, by title 1, by author+year None
+[40/40] y10_minus1    11.1s  1 paper(s); target rank by id None, by title 1, by author+year None
+
+Done in 648s. Records: C:\Users\COM\Documents\GitHub\arxiv-paper-assistant-new\arxiv-paper-assistant\eval\runs\20261202-1648_llm_only_t9\records.jsonl
+

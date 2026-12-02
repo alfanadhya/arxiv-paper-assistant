@@ -4,6 +4,11 @@ optionally compared with a baseline run. Reads only run folders; no models, Qdra
     python -X utf8 eval/report_wrong_year.py eval/runs/<run_id>
     python -X utf8 eval/report_wrong_year.py eval/runs/<run_id> --baseline eval/runs/20261202-1509_wrong_year_agent_pm1
     python -X utf8 eval/report_wrong_year.py eval/runs/<run_id> --out eval_final/wrong_year_results_mine.html
+    python -X utf8 eval/report_wrong_year.py eval/runs/20261202-1509_wrong_year_agent_pm1 --compare         --out eval_final/wrong_year_results_20261202.html
+
+--compare adds a section comparing RAG with the qwen3:4b and Sonnet 5.5 + search baselines (newest
+eval/runs/*_llm_only_t9 and *_claude_sonnet_web_t9; see eval/compare_baselines_new_tests.py). It looks up the
+arXiv ids the baselines wrote in Qdrant (--no-qdrant to skip).
 
 Default output: <run folder>/wrong_year_results.html. Protocol: eval_final/wrong_year_title_protocol.md.
 """
@@ -95,6 +100,8 @@ def main():
     ap.add_argument("run", type=Path)
     ap.add_argument("--baseline", type=Path, help="run folder to compare against")
     ap.add_argument("--out", type=Path, help="output HTML (default: <run>/wrong_year_results.html)")
+    ap.add_argument("--compare", action="store_true", help="add the RAG vs qwen3:4b vs Sonnet 5.5 + search section")
+    ap.add_argument("--no-qdrant", action="store_true", help="with --compare: skip the arXiv id lookup")
     args = ap.parse_args()
 
     qs = {q["id"]: q for q in json.load(QUESTIONS.open(encoding="utf-8"))["questions"]}
@@ -207,6 +214,10 @@ def main():
                      f"{r['latency_s']:.0f} s"])
     parts.append(table(["Question", "Query", "Agent year filter", "Found", "Other papers shown", "Time"], rows))
 
+    if args.compare:
+        from compare_baselines_new_tests import section
+        parts.append(section(9, str(n + 2), not args.no_qdrant))
+        n += 1
     parts.append(f"<h2>{n + 2}. How to run this test</h2>"
                  "<pre>python -X utf8 eval/run_author_keyword.py --questions eval_final/wrong_year_title_questions.json "
                  "--name wrong_year_agent --tag &lt;your_setup&gt;\n"

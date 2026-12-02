@@ -44,21 +44,21 @@ NEW_YEARS = 2025   # qwen3 came out in April 2025: papers from this year on are 
 
 # Analysis written after reading the results (shown under "Overall picture"); facts above it are computed.
 CONCLUSIONS: list[str] = [
-    "<strong>Given a title, the qwen3:4b baseline mostly repeats it but cannot point to the paper.</strong> It wrote the correct "
+    "<strong>Given a title, the qwen3:4b LLM mostly repeats it but cannot point to the paper.</strong> It wrote the correct "
     "title for 14–17 of 22, but the correct arXiv id for only 0–2. Most ids it wrote belong to another paper or to no "
     "paper in our corpus; for BERT it gave 1706.03762, which is “Attention Is All You Need”. The RAG system shows the "
     "real record with its link, so every paper it shows can be opened.",
     "<strong>From a description, the gap is largest.</strong> With the abstract-based questions RAG found 21 of 22; "
-    "the qwen3:4b baseline named the correct title for 6 and the correct id for 1. RAG found 20 papers the baseline missed; the "
+    "the qwen3:4b LLM named the correct title for 6 and the correct id for 1. RAG found 20 papers the baseline missed; the "
     "reverse happened 0 times.",
     "<strong>Papers newer than the model are out of its reach.</strong> For the 4 papers from 2025–2026, RAG found all "
-    "4 in both the title and the question test; the qwen3:4b baseline gave no correct id, and the correct title for only 1.",
+    "4 in both the title and the question test; the qwen3:4b LLM gave no correct id, and the correct title for only 1.",
     "<strong>Input checks exist only in the RAG system.</strong> Of the 20 malformed messages the RAG app rejected all "
-    "20; the qwen3:4b baseline answered 13 of them as if nothing were wrong and flagged 2. Both refused the 5 out-of-domain "
+    "20; the qwen3:4b LLM answered 13 of them as if nothing were wrong and flagged 2. Both refused the 5 out-of-domain "
     "messages.",
-    "<strong>Where the qwen3:4b baseline held up:</strong> famous titles (Transformer, PPO) with the correct id, and every paper it "
+    "<strong>Where the qwen3:4b LLM held up:</strong> famous titles (Transformer, PPO) with the correct id, and every paper it "
     "named for a <code>year=</code> message had that year (10 of 10). Neither system did well on the typo cases "
-    "(RAG 0 / 5, qwen3:4b baseline 1 / 5); the RAG result there was not looked into for this comparison.",
+    "(RAG 0 / 5, qwen3:4b LLM 1 / 5); the RAG result there was not looked into for this comparison.",
 ]
 
 # Analysis of the third column (Claude Sonnet 5.5 + web search on arxiv.org), written after reading its results.
@@ -321,7 +321,7 @@ def build_html(results: list[dict], cleaning: dict | None, ids: IdChecker) -> st
 <body>
 <main>
   <header>
-    <h1>RAG system vs the qwen3:4b baseline, and vs an LLM with web search</h1>
+    <h1>RAG system vs the qwen3:4b LLM, and vs an LLM with web search</h1>
     <p>arXiv paper assistant · {today:%d %B %Y} · RAG and the baseline both use <code>qwen3:4b</code> on Ollama with
        the same settings; the only difference is retrieval · third column: Claude Sonnet 5.5 with web search limited to
        arxiv.org · same messages, word for word, as the runs in the testing summary</p>
@@ -332,13 +332,13 @@ def build_html(results: list[dict], cleaning: dict | None, ids: IdChecker) -> st
     for r in results:
         web = f' · {r["web_id"]}' if r.get("n_web") else ""
         parts.append(f'    <div class="kpi"><div class="value">{r["rag_found"]} · {r["llm_id"]}{web}</div>'
-                     f'<div class="label">RAG · qwen3:4b baseline{" · Sonnet 5.5 + search" if web else ""} (correct id), of {r["n"]}: '
+                     f'<div class="label">RAG · qwen3:4b LLM{" · Sonnet 5.5 + search" if web else ""} (correct id), of {r["n"]}: '
                      f'{esc(r["label"])}</div></div>')
     if cleaning:
         g = cleaning["groups"][0]
         web = f' · {g["web"]}' if g.get("n_web") else ""
         parts.append(f'    <div class="kpi"><div class="value">{g["rag"]} · {g["llm"]}{web}</div>'
-                     f'<div class="label">malformed inputs flagged, of {g["n"]}: RAG · qwen3:4b baseline'
+                     f'<div class="label">malformed inputs flagged, of {g["n"]}: RAG · qwen3:4b LLM'
                      f'{" · Sonnet 5.5 + search" if web else ""}</div></div>')
     parts.append("  </section>")
 
@@ -349,12 +349,12 @@ def build_html(results: list[dict], cleaning: dict | None, ids: IdChecker) -> st
     <thead><tr><th>System</th><th>Found when</th></tr></thead>
     <tbody>
       <tr><td>RAG</td><td>The target paper was picked and shown to the user (with its real arXiv link)</td></tr>
-      <tr><td>qwen3:4b baseline, correct id</td><td>The model named the target’s arXiv id among its up to 5 papers.
+      <tr><td>qwen3:4b LLM, correct id</td><td>The model named the target’s arXiv id among its up to 5 papers.
           This is the like-for-like measure: a paper without the correct id cannot be opened</td></tr>
-      <tr><td>qwen3:4b baseline, correct title</td><td>The model wrote the target’s title (small spelling differences allowed), whatever id it gave</td></tr>
+      <tr><td>qwen3:4b LLM, correct title</td><td>The model wrote the target’s title (small spelling differences allowed), whatever id it gave</td></tr>
       <tr><td>Sonnet 5.5 + search, correct id</td><td>Claude Sonnet 5.5 (<code>claude-sonnet-5-5</code>), run as a Claude Code subagent with only web search and
           web fetch, limited to arxiv.org and required to search before answering, named the target’s arXiv id.
-          Same prompt and answer format as the qwen3:4b baseline</td></tr>
+          Same prompt and answer format as the qwen3:4b LLM</td></tr>
     </tbody></table></div>
   <p class="muted">We also checked whether the model named the correct first author and year: it never found a paper
      the title check missed, so that count is the same as “correct title” and is not shown.</p>
@@ -366,7 +366,7 @@ def build_html(results: list[dict], cleaning: dict | None, ids: IdChecker) -> st
     parts.append("""
   <h2><span class="num">2</span>Summary per test set</h2>
   <div class="table-wrap"><table>
-    <thead><tr><th>Test</th><th>RAG found</th><th>qwen3:4b baseline correct id</th><th>qwen3:4b baseline correct title</th>
+    <thead><tr><th>Test</th><th>RAG found</th><th>qwen3:4b LLM correct id</th><th>qwen3:4b LLM correct title</th>
       <th>Sonnet 5.5 + search correct id</th></tr></thead>
     <tbody>""")
     for r in results:
@@ -392,7 +392,7 @@ def build_html(results: list[dict], cleaning: dict | None, ids: IdChecker) -> st
   <p class="muted">qwen3 was released in April 2025, so papers from {NEW_YEARS} on cannot be in its training data.
      The RAG system reads them from the database.</p>
   <div class="table-wrap"><table>
-    <thead><tr><th>Test</th><th>Papers</th><th>RAG found</th><th>qwen3:4b baseline correct id</th><th>qwen3:4b baseline correct title</th>
+    <thead><tr><th>Test</th><th>Papers</th><th>RAG found</th><th>qwen3:4b LLM correct id</th><th>qwen3:4b LLM correct title</th>
       <th>Sonnet 5.5 + search correct id</th></tr></thead>
     <tbody>""")
         for r in yr:
@@ -407,11 +407,11 @@ def build_html(results: list[dict], cleaning: dict | None, ids: IdChecker) -> st
         parts.append(f"""
   <h2><span class="num">4</span>Input cleaning cases</h2>
   <p class="muted"><code>eval/input_cleaning_evaluation/cases.csv</code>, the same 55 queries. RAG:
-     <code>results_20261119.csv</code>; qwen3:4b baseline: <code>{esc(cleaning["file"])}</code>
-     ({cleaning["n_llm"]} of {cleaning["n"]} run). The qwen3:4b baseline has no input checks: for malformed input the question is
+     <code>results_20261119.csv</code>; qwen3:4b LLM: <code>{esc(cleaning["file"])}</code>
+     ({cleaning["n_llm"]} of {cleaning["n"]} run). The qwen3:4b LLM has no input checks: for malformed input the question is
      whether it still answers.{f' Sonnet 5.5 + search: <code>{esc(cleaning["web_file"])}</code> ({cleaning["n_web"]} of {cleaning["n"]} run).' if cleaning.get("web_file") else ""}</p>
   <div class="table-wrap"><table>
-    <thead><tr><th>Goal</th><th>RAG</th><th>qwen3:4b baseline</th><th>Sonnet 5.5 + search</th></tr></thead>
+    <thead><tr><th>Goal</th><th>RAG</th><th>qwen3:4b LLM</th><th>Sonnet 5.5 + search</th></tr></thead>
     <tbody>""")
         for g in cleaning["groups"]:
             if g["kind"] == "reject":
@@ -439,9 +439,9 @@ def build_html(results: list[dict], cleaning: dict | None, ids: IdChecker) -> st
     parts.append(f"""
   <h2><span class="num">{n_sec}</span>Overall picture</h2>
   <ul>
-    <li><strong>Over tests 1–6:</strong> RAG found {total_rag} of {total_n}; the qwen3:4b baseline named the correct arXiv id in
+    <li><strong>Over tests 1–6:</strong> RAG found {total_rag} of {total_n}; the qwen3:4b LLM named the correct arXiv id in
       {total_llm} of {total_n}.</li>
-    <li><strong>Ids written by the qwen3:4b baseline:</strong> {wrong} of {named} pointed to another paper or to no paper in our corpus.</li>""")
+    <li><strong>Ids written by the qwen3:4b LLM:</strong> {wrong} of {named} pointed to another paper or to no paper in our corpus.</li>""")
     parts += [f"    <li>{c}</li>" for c in CONCLUSIONS]
     if any(r.get("n_web") for r in results):
         total_web = sum(r.get("web_id", 0) for r in results)
@@ -456,7 +456,7 @@ def build_html(results: list[dict], cleaning: dict | None, ids: IdChecker) -> st
   <div class="note"><strong>Limits.</strong> 22 papers (11 in test 2, 55 cases in the cleaning set) show the
     direction, not a statistically tested difference. The RAG numbers are those of the testing summary (runs of
     17–22 November, each run’s git commit is in its <code>system_version.json</code>); the app has changed a little since.
-    Tests 2–4 differ only in what the RAG app does with the message, so for the qwen3:4b baseline they are near repeats of test 1.
+    Tests 2–4 differ only in what the RAG app does with the message, so for the qwen3:4b LLM they are near repeats of test 1.
     The Sonnet 5.5 + search column is not a like-for-like comparison: a much larger model, run through Claude Code (its
     own system prompt; temperature and seed cannot be set), and arXiv search results change over time. The test
     questions were written from the abstracts and keep distinctive terms, which makes them easy for a search engine.</div>""")
@@ -465,7 +465,7 @@ def build_html(results: list[dict], cleaning: dict | None, ids: IdChecker) -> st
     parts.append(f'\n  <h2><span class="num">{n_sec + 1}</span>Per paper</h2>')
     for r in results:
         parts.append(f"""  <details>
-    <summary>{esc(r["label"])}: RAG {r["rag_found"]} / {r["n"]}, qwen3:4b baseline {r["llm_id"]} / {r["n_llm"]}{f', Sonnet 5.5 + search {r["web_id"]} / {r["n_web"]}' if r.get("n_web") else ""}</summary>
+    <summary>{esc(r["label"])}: RAG {r["rag_found"]} / {r["n"]}, qwen3:4b LLM {r["llm_id"]} / {r["n_llm"]}{f', Sonnet 5.5 + search {r["web_id"]} / {r["n_web"]}' if r.get("n_web") else ""}</summary>
     <div class="table-wrap"><table>
       <thead><tr><th>Paper</th><th>Year</th><th>RAG shown</th><th>Baseline id</th><th>Baseline title</th><th>Sonnet 5.5 + search id</th><th>Papers the baseline named</th></tr></thead>
       <tbody>""")
@@ -487,7 +487,7 @@ def build_html(results: list[dict], cleaning: dict | None, ids: IdChecker) -> st
     parts.append(f"""
   <h2><span class="num">{n_sec + 2}</span>Where the results are</h2>
   <div class="table-wrap"><table>
-    <thead><tr><th>Test</th><th>RAG</th><th>qwen3:4b baseline</th><th>Sonnet 5.5 + search</th></tr></thead>
+    <thead><tr><th>Test</th><th>RAG</th><th>qwen3:4b LLM</th><th>Sonnet 5.5 + search</th></tr></thead>
     <tbody>""")
     for r in results:
         web = f'<code>eval/runs/{r["web_run"]}/</code>' if r.get("web_run") else "–"

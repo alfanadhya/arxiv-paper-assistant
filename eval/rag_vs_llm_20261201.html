@@ -66,20 +66,20 @@
 <body>
 <main>
   <header>
-    <h1>RAG system vs the qwen3:4b baseline, and vs an LLM with web search</h1>
+    <h1>RAG system vs the qwen3:4b LLM, and vs an LLM with web search</h1>
     <p>arXiv paper assistant · 01 December 2026 · RAG and the baseline both use <code>qwen3:4b</code> on Ollama with
        the same settings; the only difference is retrieval · third column: Claude Sonnet 5.5 with web search limited to
        arxiv.org · same messages, word for word, as the runs in the testing summary</p>
   </header>
 
   <section class="kpis" aria-label="Headline results">
-    <div class="kpi"><div class="value">19 · 2 · 22</div><div class="label">RAG · qwen3:4b baseline · Sonnet 5.5 + search (correct id), of 22: Titles, no keyword</div></div>
-    <div class="kpi"><div class="value">10 · 0 · 11</div><div class="label">RAG · qwen3:4b baseline · Sonnet 5.5 + search (correct id), of 11: Titles, rewritten query instruction (11 titles)</div></div>
-    <div class="kpi"><div class="value">20 · 2 · 22</div><div class="label">RAG · qwen3:4b baseline · Sonnet 5.5 + search (correct id), of 22: Titles, search= route</div></div>
-    <div class="kpi"><div class="value">22 · 2 · 22</div><div class="label">RAG · qwen3:4b baseline · Sonnet 5.5 + search (correct id), of 22: Titles, title= route</div></div>
-    <div class="kpi"><div class="value">22 · 2 · 22</div><div class="label">RAG · qwen3:4b baseline · Sonnet 5.5 + search (correct id), of 22: Titles plus one filter</div></div>
-    <div class="kpi"><div class="value">21 · 1 · 22</div><div class="label">RAG · qwen3:4b baseline · Sonnet 5.5 + search (correct id), of 22: Abstract-based questions</div></div>
-    <div class="kpi"><div class="value">20 · 2 · 0</div><div class="label">malformed inputs flagged, of 20: RAG · qwen3:4b baseline · Sonnet 5.5 + search</div></div>
+    <div class="kpi"><div class="value">19 · 2 · 22</div><div class="label">RAG · qwen3:4b LLM · Sonnet 5.5 + search (correct id), of 22: Titles, no keyword</div></div>
+    <div class="kpi"><div class="value">10 · 0 · 11</div><div class="label">RAG · qwen3:4b LLM · Sonnet 5.5 + search (correct id), of 11: Titles, rewritten query instruction (11 titles)</div></div>
+    <div class="kpi"><div class="value">20 · 2 · 22</div><div class="label">RAG · qwen3:4b LLM · Sonnet 5.5 + search (correct id), of 22: Titles, search= route</div></div>
+    <div class="kpi"><div class="value">22 · 2 · 22</div><div class="label">RAG · qwen3:4b LLM · Sonnet 5.5 + search (correct id), of 22: Titles, title= route</div></div>
+    <div class="kpi"><div class="value">22 · 2 · 22</div><div class="label">RAG · qwen3:4b LLM · Sonnet 5.5 + search (correct id), of 22: Titles plus one filter</div></div>
+    <div class="kpi"><div class="value">21 · 1 · 22</div><div class="label">RAG · qwen3:4b LLM · Sonnet 5.5 + search (correct id), of 22: Abstract-based questions</div></div>
+    <div class="kpi"><div class="value">20 · 2 · 0</div><div class="label">malformed inputs flagged, of 20: RAG · qwen3:4b LLM · Sonnet 5.5 + search</div></div>
   </section>
 
   <h2><span class="num">1</span>How “found” is counted</h2>
@@ -87,12 +87,12 @@
     <thead><tr><th>System</th><th>Found when</th></tr></thead>
     <tbody>
       <tr><td>RAG</td><td>The target paper was picked and shown to the user (with its real arXiv link)</td></tr>
-      <tr><td>qwen3:4b baseline, correct id</td><td>The model named the target’s arXiv id among its up to 5 papers.
+      <tr><td>qwen3:4b LLM, correct id</td><td>The model named the target’s arXiv id among its up to 5 papers.
           This is the like-for-like measure: a paper without the correct id cannot be opened</td></tr>
-      <tr><td>qwen3:4b baseline, correct title</td><td>The model wrote the target’s title (small spelling differences allowed), whatever id it gave</td></tr>
+      <tr><td>qwen3:4b LLM, correct title</td><td>The model wrote the target’s title (small spelling differences allowed), whatever id it gave</td></tr>
       <tr><td>Sonnet 5.5 + search, correct id</td><td>Claude Sonnet 5.5 (<code>claude-sonnet-5-5</code>), run as a Claude Code subagent with only web search and
           web fetch, limited to arxiv.org and required to search before answering, named the target’s arXiv id.
-          Same prompt and answer format as the qwen3:4b baseline</td></tr>
+          Same prompt and answer format as the qwen3:4b LLM</td></tr>
     </tbody></table></div>
   <p class="muted">We also checked whether the model named the correct first author and year: it never found a paper
      the title check missed, so that count is the same as “correct title” and is not shown.</p>
@@ -102,41 +102,36 @@
 
   <h2><span class="num">2</span>Summary per test set</h2>
   <div class="table-wrap"><table>
-    <thead><tr><th>Test</th><th>RAG found</th><th>qwen3:4b baseline correct id</th><th>qwen3:4b baseline correct title</th>
+    <thead><tr><th>Test</th><th>RAG</th><th>qwen3:4b LLM correct id</th><th>qwen3:4b LLM correct title</th>
       <th>Sonnet 5.5 + search correct id</th></tr></thead>
     <tbody>
 
-      <tr><td>Titles, no keyword</td><td class="n"><span class="pill warn">19 / 22</span></td>
-        <td class="n"><span class="pill bad">2 / 22</span></td><td class="n"><span class="pill warn">16 / 22</span></td>
-        <td class="n"><span class="pill good">22 / 22</span></td></tr>
+      <tr><td>1. Route: agent &#124; Query: Full title</td><td class="n"><span class="pill warn">19 / 22</span></td><td class="n"><span class="pill bad">2 / 22</span></td><td class="n"><span class="pill warn">16 / 22</span></td><td class="n"><span class="pill good">22 / 22</span></td></tr>
 
-      <tr><td>Titles, rewritten query instruction (11 titles)</td><td class="n"><span class="pill good">10 / 11</span></td>
-        <td class="n"><span class="pill bad">0 / 11</span></td><td class="n"><span class="pill warn">7 / 11</span></td>
-        <td class="n"><span class="pill good">11 / 11</span></td></tr>
+      <tr><td>2. Route: agent &#124; Query: Full title, revised query instruction</td><td class="n"><span class="pill good">10 / 11</span></td><td class="n"><span class="pill bad">0 / 11</span></td><td class="n"><span class="pill warn">7 / 11</span></td><td class="n"><span class="pill good">11 / 11</span></td></tr>
 
-      <tr><td>Titles, search= route</td><td class="n"><span class="pill good">20 / 22</span></td>
-        <td class="n"><span class="pill bad">2 / 22</span></td><td class="n"><span class="pill warn">17 / 22</span></td>
-        <td class="n"><span class="pill good">22 / 22</span></td></tr>
+      <tr><td>3. Route: search &#124; Query: Full title</td><td class="n"><span class="pill good">20 / 22</span></td><td class="n"><span class="pill bad">2 / 22</span></td><td class="n"><span class="pill warn">17 / 22</span></td><td class="n"><span class="pill good">22 / 22</span></td></tr>
 
-      <tr><td>Titles, title= route</td><td class="n"><span class="pill good">22 / 22</span></td>
-        <td class="n"><span class="pill bad">2 / 22</span></td><td class="n"><span class="pill warn">14 / 22</span></td>
-        <td class="n"><span class="pill good">22 / 22</span></td></tr>
+      <tr><td>4. Route: title &#124; Query: Full title</td><td class="n"><span class="pill good">22 / 22</span></td><td class="n"><span class="pill bad">2 / 22</span></td><td class="n"><span class="pill warn">14 / 22</span></td><td class="n"><span class="pill good">22 / 22</span></td></tr>
 
-      <tr><td>Titles plus one filter</td><td class="n"><span class="pill good">22 / 22</span></td>
-        <td class="n"><span class="pill bad">2 / 22</span></td><td class="n"><span class="pill warn">16 / 22</span></td>
-        <td class="n"><span class="pill good">22 / 22</span></td></tr>
+      <tr><td>5. Route: agent &#124; Query: Title + 1 filter</td><td class="n"><span class="pill good">22 / 22</span></td><td class="n"><span class="pill bad">2 / 22</span></td><td class="n"><span class="pill warn">16 / 22</span></td><td class="n"><span class="pill good">22 / 22</span></td></tr>
 
-      <tr><td>Abstract-based questions</td><td class="n"><span class="pill good">21 / 22</span></td>
-        <td class="n"><span class="pill bad">1 / 22</span></td><td class="n"><span class="pill bad">6 / 22</span></td>
-        <td class="n"><span class="pill good">22 / 22</span></td></tr>
+      <tr><td>6. Route: agent &#124; Query: Abstract-based questions</td><td class="n"><span class="pill good">21 / 22</span></td><td class="n"><span class="pill bad">1 / 22</span></td><td class="n"><span class="pill bad">6 / 22</span></td><td class="n"><span class="pill good">22 / 22</span></td></tr>
+
+      <tr><td>7. Route: search &#124; Query: Input cleaning cases</td><td class="n"><span class="pill warn">46 / 55</span><br><span class="muted">handled correctly</span></td><td class="n"><span class="pill bad">12 / 55</span><br><span class="muted">handled correctly</span></td><td class="n"><span class="pill bad">18 / 55</span><br><span class="muted">handled correctly</span></td><td class="n"><span class="pill warn">35 / 55</span><br><span class="muted">handled correctly</span></td></tr>
+
+      <tr><td>8. Route: agent &#124; Query: Title with mismatched year</td><td class="n"><span class="pill good">38 / 40</span></td><td class="n"><span class="pill bad">0 / 40</span></td><td class="n"><span class="pill bad">18 / 40</span></td><td class="n"><span class="pill good">40 / 40</span></td></tr>
+
+      <tr><td>9. Route: agent &#124; Query: Author name + topic keywords</td><td class="n"><span class="pill warn">10 / 12</span><br><span class="muted">14 / 22 papers</span></td><td class="n"><span class="pill bad">1 / 12</span><br><span class="muted">1 / 22 papers</span></td><td class="n"><span class="pill bad">2 / 12</span><br><span class="muted">2 / 22 papers</span></td><td class="n"><span class="pill good">12 / 12</span><br><span class="muted">17 / 22 papers</span></td></tr>
     </tbody></table></div>
+  <p class="muted">Rows 7–9 come from later test sets. 7: 55 input-cleaning cases; “handled correctly” = a malformed input was rejected or flagged, an out-of-domain message got no papers, or the target paper was found (for the baselines: correct id, or in the title column correct id or title; the title of each target was looked up in Qdrant by its id). 8: 10 papers × 4 (correct year, no year, +1, −1); details in <code>eval_final/wrong_year_results_20261202.html</code>. 9: 12 questions with 22 correct papers in total; the pill counts questions with at least one correct paper, the line below counts papers; details in <code>eval_final/author_keyword_results_20261202.html</code>.</p>
   <p class="muted">Titles plus one filter: in 10 of 10 <code>year=</code> messages every paper the baseline named had that year. The RAG app applies the filter in Qdrant, so it cannot show a paper from another year.</p>
 
   <h2><span class="num">3</span>Old papers vs papers newer than the model</h2>
   <p class="muted">qwen3 was released in April 2025, so papers from 2025 on cannot be in its training data.
      The RAG system reads them from the database.</p>
   <div class="table-wrap"><table>
-    <thead><tr><th>Test</th><th>Papers</th><th>RAG found</th><th>qwen3:4b baseline correct id</th><th>qwen3:4b baseline correct title</th>
+    <thead><tr><th>Test</th><th>Papers</th><th>RAG found</th><th>qwen3:4b LLM correct id</th><th>qwen3:4b LLM correct title</th>
       <th>Sonnet 5.5 + search correct id</th></tr></thead>
     <tbody>
       <tr><td>Titles, no keyword</td><td><span class="split">≤ 2024</span></td><td class="n"><span class="pill warn">15 / 18</span></td><td class="n"><span class="pill bad">2 / 18</span></td><td class="n"><span class="pill warn">15 / 18</span></td><td class="n"><span class="pill good">18 / 18</span></td></tr>
@@ -147,11 +142,11 @@
 
   <h2><span class="num">4</span>Input cleaning cases</h2>
   <p class="muted"><code>eval/input_cleaning_evaluation/cases.csv</code>, the same 55 queries. RAG:
-     <code>results_20261119.csv</code>; qwen3:4b baseline: <code>results_llm_only_20261201.csv</code>
-     (55 of 55 run). The qwen3:4b baseline has no input checks: for malformed input the question is
+     <code>results_20261119.csv</code>; qwen3:4b LLM: <code>results_llm_only_20261201.csv</code>
+     (55 of 55 run). The qwen3:4b LLM has no input checks: for malformed input the question is
      whether it still answers. Sonnet 5.5 + search: <code>results_claude_sonnet_web_20261201.csv</code> (55 of 55 run).</p>
   <div class="table-wrap"><table>
-    <thead><tr><th>Goal</th><th>RAG</th><th>qwen3:4b baseline</th><th>Sonnet 5.5 + search</th></tr></thead>
+    <thead><tr><th>Goal</th><th>RAG</th><th>qwen3:4b LLM</th><th>Sonnet 5.5 + search</th></tr></thead>
     <tbody>
       <tr><td>Malformed input (too long, duplicate or invalid <code>year=</code>, empty <code>search=</code>)</td><td class="n"><span class="pill good">20 / 20</span> rejected</td><td class="n"><span class="pill bad">2 / 20</span> flagged · answered anyway: 13</td><td class="n"><span class="pill bad">0 / 20</span> flagged · answered anyway: 20</td></tr>
       <tr><td>Out-of-domain messages</td><td class="n"><span class="pill good">5 / 5</span> nothing shown</td><td class="n"><span class="pill good">5 / 5</span> refused or empty · answered: 0</td><td class="n"><span class="pill good">5 / 5</span> refused or empty · answered: 0</td></tr>
@@ -163,14 +158,14 @@
 
   <h2><span class="num">5</span>Overall picture</h2>
   <ul>
-    <li><strong>Over tests 1–6:</strong> RAG found 114 of 121; the qwen3:4b baseline named the correct arXiv id in
+    <li><strong>Over tests 1–6:</strong> RAG found 114 of 121; the qwen3:4b LLM named the correct arXiv id in
       9 of 121.</li>
-    <li><strong>Ids written by the qwen3:4b baseline:</strong> 89 of 100 pointed to another paper or to no paper in our corpus.</li>
-    <li><strong>Given a title, the qwen3:4b baseline mostly repeats it but cannot point to the paper.</strong> It wrote the correct title for 14–17 of 22, but the correct arXiv id for only 0–2. Most ids it wrote belong to another paper or to no paper in our corpus; for BERT it gave 1706.03762, which is “Attention Is All You Need”. The RAG system shows the real record with its link, so every paper it shows can be opened.</li>
-    <li><strong>From a description, the gap is largest.</strong> With the abstract-based questions RAG found 21 of 22; the qwen3:4b baseline named the correct title for 6 and the correct id for 1. RAG found 20 papers the baseline missed; the reverse happened 0 times.</li>
-    <li><strong>Papers newer than the model are out of its reach.</strong> For the 4 papers from 2025–2026, RAG found all 4 in both the title and the question test; the qwen3:4b baseline gave no correct id, and the correct title for only 1.</li>
-    <li><strong>Input checks exist only in the RAG system.</strong> Of the 20 malformed messages the RAG app rejected all 20; the qwen3:4b baseline answered 13 of them as if nothing were wrong and flagged 2. Both refused the 5 out-of-domain messages.</li>
-    <li><strong>Where the qwen3:4b baseline held up:</strong> famous titles (Transformer, PPO) with the correct id, and every paper it named for a <code>year=</code> message had that year (10 of 10). Neither system did well on the typo cases (RAG 0 / 5, qwen3:4b baseline 1 / 5); the RAG result there was not looked into for this comparison.</li>
+    <li><strong>Ids written by the qwen3:4b LLM:</strong> 89 of 100 pointed to another paper or to no paper in our corpus.</li>
+    <li><strong>Given a title, the qwen3:4b LLM mostly repeats it but cannot point to the paper.</strong> It wrote the correct title for 14–17 of 22, but the correct arXiv id for only 0–2. Most ids it wrote belong to another paper or to no paper in our corpus; for BERT it gave 1706.03762, which is “Attention Is All You Need”. The RAG system shows the real record with its link, so every paper it shows can be opened.</li>
+    <li><strong>From a description, the gap is largest.</strong> With the abstract-based questions RAG found 21 of 22; the qwen3:4b LLM named the correct title for 6 and the correct id for 1. RAG found 20 papers the baseline missed; the reverse happened 0 times.</li>
+    <li><strong>Papers newer than the model are out of its reach.</strong> For the 4 papers from 2025–2026, RAG found all 4 in both the title and the question test; the qwen3:4b LLM gave no correct id, and the correct title for only 1.</li>
+    <li><strong>Input checks exist only in the RAG system.</strong> Of the 20 malformed messages the RAG app rejected all 20; the qwen3:4b LLM answered 13 of them as if nothing were wrong and flagged 2. Both refused the 5 out-of-domain messages.</li>
+    <li><strong>Where the qwen3:4b LLM held up:</strong> famous titles (Transformer, PPO) with the correct id, and every paper it named for a <code>year=</code> message had that year (10 of 10). Neither system did well on the typo cases (RAG 0 / 5, qwen3:4b LLM 1 / 5); the RAG result there was not looked into for this comparison.</li>
   </ul>
   <h3>Against an LLM with web search</h3>
   <ul>
@@ -184,14 +179,14 @@
   <div class="note"><strong>Limits.</strong> 22 papers (11 in test 2, 55 cases in the cleaning set) show the
     direction, not a statistically tested difference. The RAG numbers are those of the testing summary (runs of
     17–22 November, each run’s git commit is in its <code>system_version.json</code>); the app has changed a little since.
-    Tests 2–4 differ only in what the RAG app does with the message, so for the qwen3:4b baseline they are near repeats of test 1.
+    Tests 2–4 differ only in what the RAG app does with the message, so for the qwen3:4b LLM they are near repeats of test 1.
     The Sonnet 5.5 + search column is not a like-for-like comparison: a much larger model, run through Claude Code (its
     own system prompt; temperature and seed cannot be set), and arXiv search results change over time. The test
     questions were written from the abstracts and keep distinctive terms, which makes them easy for a search engine.</div>
 
   <h2><span class="num">6</span>Per paper</h2>
   <details>
-    <summary>Titles, no keyword: RAG 19 / 22, qwen3:4b baseline 2 / 22, Sonnet 5.5 + search 22 / 22</summary>
+    <summary>Titles, no keyword: RAG 19 / 22, qwen3:4b LLM 2 / 22, Sonnet 5.5 + search 22 / 22</summary>
     <div class="table-wrap"><table>
       <thead><tr><th>Paper</th><th>Year</th><th>RAG shown</th><th>Baseline id</th><th>Baseline title</th><th>Sonnet 5.5 + search id</th><th>Papers the baseline named</th></tr></thead>
       <tbody>
@@ -220,7 +215,7 @@
       </tbody></table></div>
   </details>
   <details>
-    <summary>Titles, rewritten query instruction (11 titles): RAG 10 / 11, qwen3:4b baseline 0 / 11, Sonnet 5.5 + search 11 / 11</summary>
+    <summary>Titles, rewritten query instruction (11 titles): RAG 10 / 11, qwen3:4b LLM 0 / 11, Sonnet 5.5 + search 11 / 11</summary>
     <div class="table-wrap"><table>
       <thead><tr><th>Paper</th><th>Year</th><th>RAG shown</th><th>Baseline id</th><th>Baseline title</th><th>Sonnet 5.5 + search id</th><th>Papers the baseline named</th></tr></thead>
       <tbody>
@@ -238,7 +233,7 @@
       </tbody></table></div>
   </details>
   <details>
-    <summary>Titles, search= route: RAG 20 / 22, qwen3:4b baseline 2 / 22, Sonnet 5.5 + search 22 / 22</summary>
+    <summary>Titles, search= route: RAG 20 / 22, qwen3:4b LLM 2 / 22, Sonnet 5.5 + search 22 / 22</summary>
     <div class="table-wrap"><table>
       <thead><tr><th>Paper</th><th>Year</th><th>RAG shown</th><th>Baseline id</th><th>Baseline title</th><th>Sonnet 5.5 + search id</th><th>Papers the baseline named</th></tr></thead>
       <tbody>
@@ -267,7 +262,7 @@
       </tbody></table></div>
   </details>
   <details>
-    <summary>Titles, title= route: RAG 22 / 22, qwen3:4b baseline 2 / 22, Sonnet 5.5 + search 22 / 22</summary>
+    <summary>Titles, title= route: RAG 22 / 22, qwen3:4b LLM 2 / 22, Sonnet 5.5 + search 22 / 22</summary>
     <div class="table-wrap"><table>
       <thead><tr><th>Paper</th><th>Year</th><th>RAG shown</th><th>Baseline id</th><th>Baseline title</th><th>Sonnet 5.5 + search id</th><th>Papers the baseline named</th></tr></thead>
       <tbody>
@@ -296,7 +291,7 @@
       </tbody></table></div>
   </details>
   <details>
-    <summary>Titles plus one filter: RAG 22 / 22, qwen3:4b baseline 2 / 22, Sonnet 5.5 + search 22 / 22</summary>
+    <summary>Titles plus one filter: RAG 22 / 22, qwen3:4b LLM 2 / 22, Sonnet 5.5 + search 22 / 22</summary>
     <div class="table-wrap"><table>
       <thead><tr><th>Paper</th><th>Year</th><th>RAG shown</th><th>Baseline id</th><th>Baseline title</th><th>Sonnet 5.5 + search id</th><th>Papers the baseline named</th></tr></thead>
       <tbody>
@@ -325,7 +320,7 @@
       </tbody></table></div>
   </details>
   <details>
-    <summary>Abstract-based questions: RAG 21 / 22, qwen3:4b baseline 1 / 22, Sonnet 5.5 + search 22 / 22</summary>
+    <summary>Abstract-based questions: RAG 21 / 22, qwen3:4b LLM 1 / 22, Sonnet 5.5 + search 22 / 22</summary>
     <div class="table-wrap"><table>
       <thead><tr><th>Paper</th><th>Year</th><th>RAG shown</th><th>Baseline id</th><th>Baseline title</th><th>Sonnet 5.5 + search id</th><th>Papers the baseline named</th></tr></thead>
       <tbody>
@@ -356,7 +351,7 @@
 
   <h2><span class="num">7</span>Where the results are</h2>
   <div class="table-wrap"><table>
-    <thead><tr><th>Test</th><th>RAG</th><th>qwen3:4b baseline</th><th>Sonnet 5.5 + search</th></tr></thead>
+    <thead><tr><th>Test</th><th>RAG</th><th>qwen3:4b LLM</th><th>Sonnet 5.5 + search</th></tr></thead>
     <tbody>
       <tr><td>Titles, no keyword</td><td><code>eval/runs/20261117_ground_truth_title_withoutkey/</code></td><td><code>eval/runs/20261201-1124_llm_only_t1/</code></td><td><code>eval/runs/20261201-2110_claude_sonnet_web_t1/</code></td></tr>
       <tr><td>Titles, rewritten query instruction (11 titles)</td><td><code>eval/runs/20261121_ground_truth_title_rewritten_newprompt_v2/</code></td><td><code>eval/runs/20261201-1131_llm_only_t2/</code></td><td><code>eval/runs/20261201-2125_claude_sonnet_web_t2/</code></td></tr>
